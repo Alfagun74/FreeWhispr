@@ -133,8 +133,8 @@ These cannot be proven by grepping files. Run them on a clean Windows profile fi
 | Clipboard/paste fallback | GUI only | Pending |
 | Runtime network cleanliness | netlog | Pending |
 | Unsigned SmartScreen/Gatekeeper | artifact + OS | Pending (artifact is `NotSigned`) |
-| Windows build | local/CI | **Pass** |
-| Linux + macOS builds | CI only | Pending CI |
+| Windows build | local + CI | **Pass** |
+| Linux + macOS builds | CI only | **Pass** (CI `Build`, unsigned) |
 
 Windows artifact built on this machine:
 
