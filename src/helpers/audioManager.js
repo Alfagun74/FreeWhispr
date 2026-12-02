@@ -58,12 +58,7 @@ import {
 import { isStaleDeviceError } from "./staleMicDevice";
 import { describeMicStartError } from "./micStartError";
 import { shouldSaveDiscardedRecording } from "./discardedRecording";
-import {
-  ANALYTICS_COUNTER_VERSION,
-  countSpokenWords,
-  localDateKey,
-  resolveAnalyticsMode,
-} from "./analytics";
+import { countSpokenWords } from "./analytics";
 import {
   getSettings,
   useSettingsStore,
@@ -354,20 +349,6 @@ function getEffectiveRetentionPreferences() {
     dataRetentionEnabled: effectiveLocalHistoryEnabled(policyState, settings.dataRetentionEnabled),
     audioRetentionDays: effectiveAudioRetentionDays(policyState, settings.audioRetentionDays),
   };
-}
-
-// Insights sync is opt-in, so nothing analytics-only may ride along on a cloud
-// request until the user has enabled it. History retention gates it too: the
-// local write below the same gate is skipped, and the cloud must not keep rows
-// the device never recorded. Managed workspaces that forbid cloud backup forbid
-// these counters with it — they are user data leaving the device like any other.
-function analyticsSyncEnabled(settings = getSettings()) {
-  return (
-    settings.isSignedIn &&
-    settings.insightsSyncEnabled &&
-    isCloudBackupAllowed(usePolicyStore.getState()) &&
-    getEffectiveRetentionPreferences().dataRetentionEnabled
-  );
 }
 
 // Shared by the agent route and its text-only retry, which needs the prompt
@@ -2626,7 +2607,6 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
       // can't take the audio with it.
       await this._completeActivationCapture(pipeline.activationCapture, result);
       if (wasCancelled()) return;
-      this._recordDictationCompleted(result);
       pipeline.resultHandled = this.onTranscriptionComplete?.(result);
 
       if (result?.source === "freewhispr") {
@@ -4144,10 +4124,6 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
     // would make without Orukeet.
     const detectedLanguageFields = metadata.detectedLanguageFields || {};
     Object.assign(opts, detectedLanguageFields);
-    if (analyticsSyncEnabled(settings)) {
-      opts.analyticsOccurredAt = analyticsOccurredAt.toISOString();
-      opts.localDate = localDateKey(analyticsOccurredAt);
-    }
     // Only cloud cleanup writes a combined STT log; translation alone does not.
     // A voice assistant recording never runs cleanup, so this upload is its log.
     if (settings.useCleanupModel && isCloudCleanup && !this.voiceAgentRequested) {
@@ -5124,30 +5100,6 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
     }
   }
 
-  // The dashboard's first-200-words fact, by the activation capture's rule:
-  // the original words before cleanup, never an assistant command or a
-  // selection edit. Neither awaited nor allowed to throw, so it can't hold up
-  // or break the paste.
-  _recordDictationCompleted(result) {
-    try {
-      const words =
-        result?.success && !result.assistantConversation && !result.selectionEdit
-          ? countSpokenWords(result.rawText)
-          : 0;
-      if (words === 0 || !result.clientTranscriptionId) return;
-      void window.electronAPI
-        ?.recordDictationCompleted?.({
-          captureId: result.clientTranscriptionId,
-          words,
-          mode: resolveAnalyticsMode(getSettings(), this.lastAudioMetadata?.provider),
-          ...(result.analyticsOccurredAt ? { startedAt: result.analyticsOccurredAt } : {}),
-        })
-        .catch(() => {});
-    } catch {
-      // Measurement must never interrupt dictation.
-    }
-  }
-
   async saveTranscription(
     text,
     rawText = null,
@@ -5163,25 +5115,6 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
 
     const eventId = clientTranscriptionId || crypto.randomUUID();
     const occurredAt = analyticsOccurredAt ? new Date(analyticsOccurredAt) : new Date();
-    const metadata = this.lastAudioMetadata || {};
-    try {
-      await window.electronAPI?.recordAnalyticsEvent?.({
-        eventId,
-        wordCount: countSpokenWords(rawText || text),
-        occurredAt: occurredAt.toISOString(),
-        localDate: localDateKey(occurredAt),
-        spokenDurationMs: metadata.durationMs || null,
-        mode: resolveAnalyticsMode(getSettings(), metadata.provider),
-        provider: metadata.provider || null,
-        model: metadata.model || null,
-      });
-    } catch (analyticsError) {
-      logger.warn(
-        "Failed to record local analytics event",
-        { error: analyticsError.message },
-        "analytics"
-      );
-    }
 
     try {
       const result = await window.electronAPI.saveTranscription(text, rawText, {
@@ -7277,11 +7210,6 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
       };
       await this._completeActivationCapture(delivery.activationCapture, completion);
       if (wasCancelled()) return true;
-      this._recordDictationCompleted({
-        ...completion,
-        clientTranscriptionId,
-        analyticsOccurredAt: resultAnalyticsOccurredAt,
-      });
       delivery.resultHandled = this.onTranscriptionComplete?.({
         success: true,
         text: finalText,

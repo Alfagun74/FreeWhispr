@@ -21,6 +21,12 @@ First-run and navigation polish.
 - The onboarding permissions screen lists what happens next: language, hotkey,
   local model.
 
+### Removed
+
+- Analytics: the Usage analytics toggle, the telemetry/Insights settings fields,
+  the history-clear counter hooks and the dictation-completed counter calls are
+  gone. Nothing in FreeWhispr records or sends usage analytics any more.
+
 ### Fixed
 
 - The settings dialog header showed the raw key "settingsModal.groups.general".

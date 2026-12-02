@@ -45,6 +45,8 @@ That is the whole product. Everything else is small by design.
 - **No vendor cloud.** FreeWhispr does not call a first-party API. The CI guard
   [`scripts/check-no-cloud.js`](scripts/check-no-cloud.js) fails the build if the
   old endpoints, app ids or auth URLs reappear.
+- **No analytics.** No usage counters, no telemetry, no Insights sync. The setting
+  is gone and nothing is recorded or sent.
 - **Local by default.** Speech recognition runs on your machine. The model you pick downloads on first launch; the binaries ship with the app.
 - **Your key travels one way.** A hosted provider sees the audio you send it, and
   nothing else. There is no FreeWhispr proxy in between.
