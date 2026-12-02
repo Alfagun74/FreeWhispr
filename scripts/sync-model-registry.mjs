@@ -21,9 +21,9 @@ const { verifyEnvelope, MAX_ENVELOPE_BYTES } = require("../src/models/registryEn
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "src/models");
 const registry = path.join(root, "model-registry");
-const REPOSITORY = "https://github.com/FreeWhispr/freewhispr.git";
+const REPOSITORY = "https://github.com/Alfagun74/FreeWhispr.git";
 const PUBLISHED_BRANCH = "model-registry-published";
-const BASE = "https://raw.githubusercontent.com/FreeWhispr/freewhispr";
+const BASE = "https://raw.githubusercontent.com/Alfagun74/FreeWhispr";
 // How far back a release looks for the publication of its own catalog: a release cut
 // from an older commit bundles the publication made from it, not the newest one.
 const HISTORY_DEPTH = 25;

@@ -101,7 +101,7 @@ const ATTRIBUTION_LINE =
 // registry's legacy section names. Rewriting them would break model downloads
 // and the registry checksum, so these two identifiers are allowed.
 const UPSTREAM_DATA_LINE =
-  /github\.com\/OpenWhispr\/|openwhisprCloudModels|\(k2-fsa\|ggml-org\|OpenWhispr\)/;
+  /github\.com\/OpenWhispr\/|openwhisprCloudModels|\(k2-fsa\|ggml-org\|OpenWhispr\)|OpenWhispr\/(?:whisper\.cpp|openwhispr)/;
 
 const RULES = [
   { id: "vendor-domain", pattern: /openwhispr\.(?:com|ai)/i },
