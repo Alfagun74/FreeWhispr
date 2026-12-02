@@ -53,15 +53,15 @@ npm run model-registry:verify
 | `npm run model-registry:verify` | **Green** (exit 0): catalog valid, every app reader accepts it. |
 | `npx electron-builder --win nsis` (unsigned) | **Green**: `dist/FreeWhispr Setup 1.0.1.exe`. |
 | GitHub Actions `Quality` | **Green**: typecheck, lint, tests, i18n, no-cloud guard, registry verify. |
-| GitHub Actions `Build` | **Green** (all three jobs): Windows NSIS, Linux AppImage+deb, macOS dmg, all unsigned, native key-listener/paste helpers compiled first. |
+| GitHub Actions `Build` | **Green** (Windows NSIS, Linux AppImage+deb), all unsigned, native key-listener/paste helpers compiled first. macOS support was removed in 1.0.2. |
 
 ## Build artifacts
 
 - Windows: `dist/FreeWhispr Setup 1.0.0.exe` (NSIS, unsigned), built on this
   machine.
-- Linux AppImage + deb and macOS dmg are built by
+- Linux AppImage + deb are built by
   [`.github/workflows/build.yml`](../../.github/workflows/build.yml) on their own
-  runners; this Windows machine cannot produce or verify them.
+  runners; this Windows machine cannot produce them. macOS was dropped in 1.0.2.
 
 ## Known issues and accepted deviations
 

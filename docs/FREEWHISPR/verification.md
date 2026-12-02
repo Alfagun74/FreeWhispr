@@ -115,8 +115,8 @@ These cannot be proven by grepping files. Run them on a clean Windows profile fi
 - [ ] Trigger `Build` (`.github/workflows/build.yml`) on a `v*` tag or by
       `workflow_dispatch`.
 - [ ] Pass: three artifacts — `freewhispr-windows` (NSIS `.exe`),
-      `freewhispr-linux` (`.AppImage` + `.deb`), `freewhispr-macos` (`.dmg`).
-- [ ] Windows can be built on this machine; Linux and macOS must come from CI
+      `freewhispr-linux` (`.AppImage` + `.deb`). macOS was dropped in 1.0.2.
+- [ ] Windows can be built on this machine; Linux must come from CI
       because local builds are Windows-only.
 
 ## C. Status summary
@@ -132,9 +132,9 @@ These cannot be proven by grepping files. Run them on a clean Windows profile fi
 | Dictation in Notepad | GUI only | Pending |
 | Clipboard/paste fallback | GUI only | Pending |
 | Runtime network cleanliness | netlog | Pending |
-| Unsigned SmartScreen/Gatekeeper | artifact + OS | Pending (artifact is `NotSigned`) |
+| Unsigned SmartScreen | artifact + OS | Pending (artifact is `NotSigned`) |
 | Windows build | local + CI | **Pass** (1.0.1 ships the native helpers) |
-| Linux + macOS builds | CI only | **Pass** (CI `Build`, unsigned) |
+| Linux build | CI only | **Pass** (CI `Build`, unsigned) |
 
 Windows artifact built on this machine and in CI:
 
@@ -165,7 +165,7 @@ helpers compiled per platform; run 46916435492 on commit `5d18e03` succeeded):
 ```
 Windows NSIS      -> freewhispr-windows artifact
 Linux AppImage+deb -> freewhispr-linux artifact
-macOS arm64 dmg    -> freewhispr-macos artifact
+
 ```
 
 The GUI checks (wizard, three views, Notepad dictation, SmartScreen prompt) could

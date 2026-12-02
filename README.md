@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-C4562A"></a>
-  <img alt="Platforms: Windows, macOS, Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-E9A23B">
+  <img alt="Platforms: Windows, Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-E9A23B">
   <img alt="No account required" src="https://img.shields.io/badge/account-none-2b1a0c">
   <a href="https://github.com/Alfagun74/FreeWhispr/actions/workflows/quality.yml"><img alt="Quality workflow" src="https://github.com/Alfagun74/FreeWhispr/actions/workflows/quality.yml/badge.svg"></a>
 </p>
@@ -22,7 +22,7 @@ dictation pipeline and drops everything else.
 
 1. Focus any text field, in any app.
 2. Press your dictation hotkey. <kbd>Control</kbd>+<kbd>Super</kbd> on Windows
-   and Linux, <kbd>Fn</kbd> on macOS, or whatever you pick.
+   and Linux, or whatever you pick.
 3. Say it.
 4. Press the hotkey again. The transcript is pasted where you were typing.
 
@@ -33,7 +33,7 @@ That is the whole product. Everything else is small by design.
 | | |
 |---|---|
 | **Local transcription** | whisper.cpp with the bundled VAD model. Audio stays on disk unless you choose a hosted provider. |
-| **Bring your own key** | OpenAI, Groq, xAI, Mistral, Gemini, Corti, Tinfoil, Deepgram, AssemblyAI, OpenRouter, Sarvam, ElevenLabs. Keys are stored locally and go only to that provider. |
+| **Bring your own key** | OpenAI, Groq, xAI, Mistral, Gemini, Corti, Tinfoil, AssemblyAI (batch Dictation), OpenRouter, Sarvam, ElevenLabs. Keys are stored locally and go only to that provider. |
 | **History you control** | Every dictation is kept locally in SQLite, with optional audio retention. Copy, retry, delete one or clear all. |
 | **Your own words** | A personal dictionary feeds names and jargon to the transcriber as prompt hints. Nothing is learned behind your back. |
 | **Small settings surface** | Model and provider, hotkey, behaviour, history and retention, appearance, privacy. Nothing else. |
@@ -53,28 +53,14 @@ That is the whole product. Everything else is small by design.
 
 ## Install (unsigned builds)
 
-FreeWhispr ships **unsigned**. There is no code-signing certificate and no Apple
-notarization, so your OS will warn you. That is expected. Until the first tagged
-release, builds come from the
-[`Build` workflow](https://github.com/Alfagun74/FreeWhispr/actions/workflows/build.yml)
-artifacts.
+FreeWhispr ships **unsigned**. There is no code-signing certificate, so Windows
+SmartScreen will warn you. That is expected. Only Windows and Linux are built;
+macOS support was removed in 1.0.2.
 
 ### Windows
 
 Run `FreeWhispr Setup <version>.exe`. If SmartScreen says *Windows protected your
 PC*, choose **More info**, then **Run anyway**. Compare the SHA-256 published with the build before you run it.
-
-### macOS
-
-Open the `.dmg`, drag FreeWhispr to `/Applications`, then right-click the app,
-choose **Open**, and confirm. Or clear the quarantine flag yourself:
-
-```bash
-xattr -dr com.apple.quarantine /Applications/FreeWhispr.app
-```
-
-The app is not notarized, so `spctl` rejects it by default. Building from source
-is the only way to get a locally signed copy. Treat macOS as a preview.
 
 ### Linux
 
@@ -88,13 +74,13 @@ chmod +x FreeWhispr-<version>-linux-x86_64.AppImage
 Pasting on Wayland works best with `wl-clipboard` and `ydotool` installed. The
 packages recommend them.
 
-Because builds are unsigned, the updater is best effort and may refuse on macOS.
-Installing a newer build by hand always works.
+Because builds are unsigned, updates are installed by hand. The update banner
+opens the release page; it does not run an in-app installer.
 
 ## Build it yourself
 
-Requirements: Node.js 24 (see [`.nvmrc`](.nvmrc)), npm, and the platform's native
-toolchain for the key listener and paste helpers.
+Requirements: Node.js 24 (see [`.nvmrc`](.nvmrc)), npm, and the native toolchain
+for the key listener and paste helpers (MSVC or MinGW on Windows, gcc on Linux).
 
 ```bash
 npm ci
@@ -121,7 +107,6 @@ Package an unsigned build:
 npm run build:renderer
 CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --win --publish never
 CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --linux AppImage deb --publish never
-CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac dmg --publish never
 ```
 
 The model catalog is vendored in [`model-registry/`](model-registry/). It is not

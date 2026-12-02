@@ -1,7 +1,11 @@
 # FreeWhispr decisions (D1–D12)
 
 FreeWhispr is OpenWhispr 1.12.2, pruned in place: one desktop dictation app, no
-account, no vendor cloud, no premium. This is the decision table the rebuild is
+account, no vendor cloud, no premium.
+
+> **macOS support was removed in 1.0.2.** The dmg target, macOS CI job, Globe
+> listener and macOS fast-paste helpers are gone. macOS mentions below are kept as
+> history of the 1.0.0/1.0.1 decisions. This is the decision table the rebuild is
 held to. Status describes the final tree as of 2026-12-02.
 
 | ID | Decision | What it means | Status / evidence |

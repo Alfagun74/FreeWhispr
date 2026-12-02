@@ -9,7 +9,14 @@ carried forward; the fork point is documented in [NOTICE](NOTICE).
 
 ## [1.0.2] - 2026-12-02
 
-Reliability fixes for hold-to-talk and the update banner.
+Reliability fixes for hold-to-talk and the update banner, and macOS support is
+removed.
+
+### Removed
+
+- macOS support: no dmg, no macOS CI job, no Globe listener, no macOS fast-paste
+  helper, no macOS install instructions. Windows and Linux only. The 1.0.1 arm64 dmg
+  stays on the 1.0.1 release page for anyone who still needs it.
 
 ### Fixed
 

@@ -7,7 +7,9 @@
   "productName": "FreeWhispr",
   "protocols": {
     "name": "FreeWhispr Protocol",
-    "schemes": ["freewhispr"]
+    "schemes": [
+      "freewhispr"
+    ]
   },
   "directories": {
     "output": "dist"
@@ -93,7 +95,9 @@
     {
       "from": "src/assets",
       "to": "src/assets",
-      "filter": ["**/*"]
+      "filter": [
+        "**/*"
+      ]
     },
     {
       "from": "resources/bin/",
@@ -115,26 +119,18 @@
       ]
     }
   ],
-  "mac": {
-    "category": "public.app-category.productivity",
-    "target": ["dmg", "zip"],
-    "icon": "src/assets/icon.icns",
-    "gatekeeperAssess": false,
-    "notarize": false,
-    "extendInfo": {
-      "LSUIElement": false,
-      "CFBundleIconName": "freewhispr",
-      "NSMicrophoneUsageDescription": "FreeWhispr uses the microphone to capture your voice for transcription.",
-      "NSAccessibilityUsageDescription": "FreeWhispr needs accessibility permissions to paste transcribed text into other applications."
-    }
-  },
   "win": {
-    "target": ["nsis"],
+    "target": [
+      "nsis"
+    ],
     "icon": "src/assets/icon.ico",
     "forceCodeSigning": false
   },
   "linux": {
-    "target": ["AppImage", "deb"],
+    "target": [
+      "AppImage",
+      "deb"
+    ],
     "icon": "src/assets/icon.png",
     "category": "Utility",
     "artifactName": "${productName}-${version}-${os}-${arch}.${ext}"
@@ -142,7 +138,10 @@
   "deb": {
     "afterInstall": "resources/linux/after-install.sh",
     "afterRemove": "resources/linux/after-remove.sh",
-    "depends": ["ydotool", "libpipewire-0.3-0"],
+    "depends": [
+      "ydotool",
+      "libpipewire-0.3-0"
+    ],
     "fpm": [
       "--deb-recommends",
       "ydotoold",
