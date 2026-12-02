@@ -100,7 +100,7 @@
     "patch-package": "^8.0.0"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^3.0.58",
+    "@ai-sdk/anthropic": "^4.0.111",
     "@ai-sdk/google": "^3.0.146",
     "@ai-sdk/groq": "^3.0.29",
     "@ai-sdk/openai": "^3.0.41",
