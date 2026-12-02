@@ -51,7 +51,7 @@ npm run model-registry:verify
 | `npm test` | **Green** (exit 0): 2016 tests, 1678 passed, 0 failed. |
 | `npm run build:renderer` | **Green** (exit 0); only the usual >500 kB chunk-size warnings. |
 | `npm run model-registry:verify` | **Green** (exit 0): catalog valid, every app reader accepts it. |
-| `npx electron-builder --win nsis` (unsigned) | **Green**: `dist/FreeWhispr Setup 1.0.0.exe`. |
+| `npx electron-builder --win nsis` (unsigned) | **Green**: `dist/FreeWhispr Setup 1.0.1.exe`. |
 | GitHub Actions `Quality` | **Green**: typecheck, lint, tests, i18n, no-cloud guard, registry verify. |
 | GitHub Actions `Build` | **Green** (all three jobs): Windows NSIS, Linux AppImage+deb, macOS dmg, all unsigned, native key-listener/paste helpers compiled first. |
 

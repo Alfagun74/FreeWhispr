@@ -133,16 +133,21 @@ These cannot be proven by grepping files. Run them on a clean Windows profile fi
 | Clipboard/paste fallback | GUI only | Pending |
 | Runtime network cleanliness | netlog | Pending |
 | Unsigned SmartScreen/Gatekeeper | artifact + OS | Pending (artifact is `NotSigned`) |
-| Windows build | local + CI | **Pass** |
+| Windows build | local + CI | **Pass** (1.0.1 ships the native helpers) |
 | Linux + macOS builds | CI only | **Pass** (CI `Build`, unsigned) |
 
-Windows artifact built on this machine:
+Windows artifact built on this machine and in CI:
 
 ```
-dist/FreeWhispr Setup 1.0.0.exe   (NSIS, unsigned, 140.1 MB)
-SHA-256 7A0AE3992EAB7F28AC9458A15CAE95244EE36108D74729121940262FE646E0C3
+dist/FreeWhispr Setup 1.0.1.exe   (NSIS, unsigned)
+SHA-256 A21126764E6633F47A141A20B7251208D9D0AFC6DA8AAC552253BC760C3BEA29
 Authenticode: NotSigned
 ```
+
+CI run `46956965269` (tag `v1.0.1`) packaged all three platforms with the native
+key-listener and fast-paste helpers compiled first (no `afterPack: missing`
+warnings). Release assets and checksums live on the
+[v1.0.1 release page](https://github.com/Alfagun74/FreeWhispr/releases/tag/v1.0.1).
 
 Linux artifacts built locally in WSL (Debian, Node 24):
 
