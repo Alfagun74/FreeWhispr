@@ -45,8 +45,7 @@ That is the whole product. Everything else is small by design.
 - **No vendor cloud.** FreeWhispr does not call a first-party API. The CI guard
   [`scripts/check-no-cloud.js`](scripts/check-no-cloud.js) fails the build if the
   old endpoints, app ids or auth URLs reappear.
-- **Local by default.** Speech recognition runs on your machine. The first
-  launch downloads the whisper.cpp binary and the model you pick.
+- **Local by default.** Speech recognition runs on your machine. The model you pick downloads on first launch; the binaries ship with the app.
 - **Your key travels one way.** A hosted provider sees the audio you send it, and
   nothing else. There is no FreeWhispr proxy in between.
 - **Deleting means deleting.** History, dictionary and audio live in the app's
@@ -63,8 +62,7 @@ artifacts.
 ### Windows
 
 Run `FreeWhispr Setup <version>.exe`. If SmartScreen says *Windows protected your
-PC*, choose **More info**, then **Run anyway**. Compare the SHA-256 in the release
-notes before you run it.
+PC*, choose **More info**, then **Run anyway**. Compare the SHA-256 published with the build before you run it.
 
 ### macOS
 
