@@ -21,9 +21,9 @@ const { verifyEnvelope, MAX_ENVELOPE_BYTES } = require("../src/models/registryEn
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "src/models");
 const registry = path.join(root, "model-registry");
-const REPOSITORY = "https://github.com/OpenWhispr/openwhispr.git";
+const REPOSITORY = "https://github.com/FreeWhispr/freewhispr.git";
 const PUBLISHED_BRANCH = "model-registry-published";
-const BASE = "https://raw.githubusercontent.com/OpenWhispr/openwhispr";
+const BASE = "https://raw.githubusercontent.com/FreeWhispr/freewhispr";
 // How far back a release looks for the publication of its own catalog: a release cut
 // from an older commit bundles the publication made from it, not the newest one.
 const HISTORY_DEPTH = 25;
@@ -294,11 +294,17 @@ async function main() {
     const index = process.argv.indexOf(flag);
     return index === -1 ? null : (process.argv[index + 1] ?? "");
   };
+  // FreeWhispr freezes its upstream base (D2) and vendors the catalog (D12):
+  // there is no upstream registry to sync against or pin a publication from.
+  // The offline modes — regenerate from model-registry/ and --check — stay.
+  if (process.argv.includes("--status") || process.argv.includes("--pin-release")) {
+    throw new Error(
+      "Online model-registry sync is disabled in the FreeWhispr fork; only the local regenerate and --check modes exist."
+    );
+  }
   if (process.argv.includes("--check")) return `Verified: the app bundles ${await check()}`;
-  if (process.argv.includes("--status")) return status();
-  if (process.argv.includes("--pin-release")) return pinRelease(argument("--revision"));
   if (process.argv.length > 2)
-    throw new Error("Pass no flag to regenerate, or --check, --status or --pin-release");
+    throw new Error("Pass no flag to regenerate, or --check");
   return sync();
 }
 

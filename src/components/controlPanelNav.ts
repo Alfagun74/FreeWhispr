@@ -2,15 +2,8 @@ import type React from "react";
 import { useTranslation } from "react-i18next";
 import { Home, BookOpen } from "./icons";
 
-/** FreeWhispr shows history and dictionary; settings opens as a modal. */
-export type ControlPanelView =
-  | "home"
-  | "insights"
-  | "chat"
-  | "personal-notes"
-  | "dictionary"
-  | "upload"
-  | "integrations";
+/** FreeWhispr has two views; settings opens as a modal from the sidebar. */
+export type ControlPanelView = "history" | "dictionary";
 
 export interface ControlPanelNavItem {
   id: ControlPanelView;
@@ -26,7 +19,7 @@ export function useControlPanelNavItems(): ControlPanelNavItem[] {
   const { t } = useTranslation();
 
   return [
-    { id: "home", label: t("sidebar.home"), icon: Home },
+    { id: "history", label: t("sidebar.history"), icon: Home },
     { id: "dictionary", label: t("sidebar.dictionary"), icon: BookOpen },
   ];
 }

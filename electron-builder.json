@@ -1,14 +1,13 @@
 {
-  "appId": "com.gizmolabs.openwhispr",
+  "appId": "com.freewhispr.app",
   "afterPack": "scripts/afterPack.js",
-  "afterSign": "scripts/afterSign.js",
   "extraMetadata": {
     "windowsTrayIdentity": true
   },
-  "productName": "OpenWhispr",
+  "productName": "FreeWhispr",
   "protocols": {
-    "name": "OpenWhispr Protocol",
-    "schemes": ["openwhispr"]
+    "name": "FreeWhispr Protocol",
+    "schemes": ["freewhispr"]
   },
   "directories": {
     "output": "dist"
@@ -19,26 +18,25 @@
     "main.js",
     "preload.js",
     "package.json",
+    "LICENSE",
+    "NOTICE",
     "node_modules/**/*",
     "src/dist/**/*",
     "src/helpers/**/*",
-    "src/workers/**/*",
     "src/config/**/*",
     "src/constants/**/*",
     "src/locales/**/*",
-    "src/hooks/**/*",
     "src/models/**/*",
-    "src/services/localReasoningBridge.js",
+    "src/workers/**/*",
+    "src/services/**/*.js",
     "src/services/transcriptionBaseUrl.ts",
-    "src/stores/policyRules.ts",
+    "src/stores/**/*.ts",
     "src/types/**/*",
     "src/utils.js",
     "src/utils/**/*",
     "src/updater.js",
-    "src/components.json",
     "!node_modules/.cache/**/*",
     "!src/node_modules/**/*",
-
     "!**/node_modules/electron/**",
     "!**/node_modules/electron-builder/**",
     "!**/node_modules/app-builder-bin/**",
@@ -46,7 +44,6 @@
     "!**/node_modules/builder-util/**",
     "!**/node_modules/dmg-builder/**",
     "!**/node_modules/7zip-bin/**",
-
     "!**/node_modules/typescript/**",
     "!**/node_modules/prettier/**",
     "!**/node_modules/eslint/**",
@@ -54,20 +51,17 @@
     "!**/node_modules/@eslint/**",
     "!**/node_modules/@typescript-eslint/**",
     "!**/node_modules/globals/**",
-
     "!**/node_modules/vite/**",
     "!**/node_modules/@vitejs/**",
     "!**/node_modules/esbuild/**",
     "!**/node_modules/@esbuild/**",
     "!**/node_modules/rollup/**",
     "!**/node_modules/@rollup/**",
-
     "!**/node_modules/postcss/**",
     "!**/node_modules/autoprefixer/**",
     "!**/node_modules/tailwindcss/**",
     "!**/node_modules/@tailwindcss/**",
     "!**/node_modules/lightningcss*/**",
-
     "!**/node_modules/react/**",
     "!**/node_modules/react-dom/**",
     "!**/node_modules/lucide-react/**",
@@ -78,12 +72,10 @@
     "!**/node_modules/tw-animate-css/**",
     "!**/node_modules/react-markdown/**",
     "!**/node_modules/shadcn-ui/**",
-
     "!**/node_modules/@types/**",
     "!**/node_modules/concurrently/**",
     "!**/node_modules/cross-env/**",
     "!**/node_modules/@electron/notarize/**",
-
     "!**/node_modules/**/test/**",
     "!**/node_modules/**/tests/**",
     "!**/node_modules/**/*.ts",
@@ -93,18 +85,15 @@
   ],
   "asarUnpack": [
     "**/node_modules/ffmpeg-static/**/*",
-    "**/node_modules/ps-list/**/*",
     "**/node_modules/better-sqlite3/**/*",
-    "**/node_modules/onnxruntime-node/**/*",
     "**/node_modules/@napi-rs/keyring/**/*",
     "src/workers/**/*"
   ],
   "extraResources": [
-    ".env",
     {
       "from": "src/assets",
       "to": "src/assets",
-      "filter": ["**/*", "!fonts/yowza/**"]
+      "filter": ["**/*"]
     },
     {
       "from": "resources/bin/",
@@ -113,44 +102,17 @@
         "whisper-cpp-*",
         "whisper-server-*",
         "llama-server-*",
-        "sherpa-onnx-*",
-        "yt-dlp-*",
-        "qdrant-*",
-        "macos-audio-tap",
         "macos-globe-listener",
         "macos-fast-paste",
-        "macos-mic-listener",
-        "macos-managed-policy",
-        "macos-calendar-listener",
-        "macos-text-monitor",
-        "macos-window-bounds",
-        "macos-media-remote",
-        "MediaRemoteAdapter.framework/**",
         "linux-fast-paste",
-        "linux-system-audio-helper",
-        "linux-text-monitor",
         "linux-key-listener*",
-        "meeting-aec-helper-*",
         "windows-key-listener*",
-        "windows-mic-listener*",
-        "windows-system-audio-helper*",
-        "windows-text-monitor*",
         "windows-fast-paste*",
-        "all-MiniLM-L6-v2/**/*",
-        "diarization-models/**/*",
         "whisper-vad/**/*",
         "*.dylib",
         "*.dll",
         "*.so*"
       ]
-    },
-    {
-      "from": "resources/mediaremote-adapter/bin/mediaremote-adapter.pl",
-      "to": "bin/mediaremote-adapter.pl"
-    },
-    {
-      "from": "resources/mediaremote-adapter/LICENSE",
-      "to": "bin/mediaremote-adapter.LICENSE"
     }
   ],
   "mac": {
@@ -158,62 +120,24 @@
     "target": ["dmg", "zip"],
     "icon": "src/assets/icon.icns",
     "gatekeeperAssess": false,
-    "hardenedRuntime": true,
-    "entitlements": "resources/mac/entitlements.mac.plist",
-    "entitlementsInherit": "resources/mac/entitlements.mac.plist",
-    "identity": "Gizmo Labs Inc. (T832773L2J)",
-    "notarize": true,
-    "extraResources": [
-      {
-        "from": "src/assets/Assets.car",
-        "to": "Assets.car"
-      }
-    ],
+    "notarize": false,
     "extendInfo": {
       "LSUIElement": false,
-      "CFBundleIconName": "openwhispr",
-      "NSMicrophoneUsageDescription": "OpenWhispr uses the microphone to capture your voice for transcription.",
-      "NSAudioCaptureUsageDescription": "OpenWhispr uses system audio to capture other participants' audio from calls and meetings.",
-      "NSAccessibilityUsageDescription": "OpenWhispr needs accessibility permissions to paste transcribed text into other applications.",
-      "NSCalendarsUsageDescription": "OpenWhispr reads your calendar to detect upcoming meetings and link meeting notes to events.",
-      "NSCalendarsFullAccessUsageDescription": "OpenWhispr reads your calendar to detect upcoming meetings and link meeting notes to events."
+      "CFBundleIconName": "freewhispr",
+      "NSMicrophoneUsageDescription": "FreeWhispr uses the microphone to capture your voice for transcription.",
+      "NSAccessibilityUsageDescription": "FreeWhispr needs accessibility permissions to paste transcribed text into other applications."
     }
   },
   "win": {
     "target": ["nsis"],
     "icon": "src/assets/icon.ico",
-    "forceCodeSigning": true,
-    "azureSignOptions": {
-      "endpoint": "https://eus.codesigning.azure.net/",
-      "certificateProfileName": "openwhispr-release",
-      "codeSigningAccountName": "OpenWhispr",
-      "publisherName": "CN=Gizmo Labs Inc., O=Gizmo Labs Inc., L=Wilmington, S=Delaware, C=US"
-    }
+    "forceCodeSigning": false
   },
   "linux": {
-    "target": ["AppImage", "deb", "rpm", "tar.gz"],
+    "target": ["AppImage", "deb"],
     "icon": "src/assets/icon.png",
     "category": "Utility",
     "artifactName": "${productName}-${version}-${os}-${arch}.${ext}"
-  },
-  "flatpak": {
-    "runtime": "org.freedesktop.Platform",
-    "runtimeVersion": "24.08",
-    "sdk": "org.freedesktop.Sdk",
-    "useWaylandFlags": true,
-    "finishArgs": [
-      "--socket=wayland",
-      "--socket=fallback-x11",
-      "--share=network",
-      "--share=ipc",
-      "--device=dri",
-      "--socket=pulseaudio",
-      "--filesystem=home",
-      "--filesystem=xdg-documents",
-      "--filesystem=xdg-download",
-      "--talk-name=org.freedesktop.Notifications",
-      "--talk-name=org.freedesktop.portal.Desktop"
-    ]
   },
   "deb": {
     "afterInstall": "resources/linux/after-install.sh",
@@ -234,28 +158,6 @@
       "xsel"
     ]
   },
-  "rpm": {
-    "fpm": [
-      "--after-install",
-      "resources/linux/after-install.sh",
-      "--rpm-rpmbuild-define",
-      "_build_id_links none",
-      "--rpm-tag",
-      "Recommends: ydotool",
-      "--rpm-tag",
-      "Requires: libpipewire-0.3.so.0()(64bit)",
-      "--rpm-tag",
-      "Suggests: xdotool",
-      "--rpm-tag",
-      "Suggests: wtype",
-      "--rpm-tag",
-      "Recommends: wl-clipboard",
-      "--rpm-tag",
-      "Recommends: xclip",
-      "--rpm-tag",
-      "Suggests: xsel"
-    ]
-  },
   "nsis": {
     "oneClick": false,
     "allowToChangeInstallationDirectory": true,
@@ -264,7 +166,7 @@
     "include": "resources/nsis/installer.nsh"
   },
   "dmg": {
-    "title": "OpenWhispr",
+    "title": "FreeWhispr",
     "icon": "src/assets/icon.icns",
     "window": {
       "width": 540,
@@ -273,8 +175,8 @@
   },
   "publish": {
     "provider": "github",
-    "owner": "OpenWhispr",
-    "repo": "openwhispr",
+    "owner": "Alfagun74",
+    "repo": "FreeWhispr",
     "private": false,
     "releaseType": "draft"
   }

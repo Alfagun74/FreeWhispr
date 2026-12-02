@@ -215,8 +215,8 @@
 }
 
 /* The Signal glow: a comet orbiting a breathing ambient halo around the
-   pill. Both identities light it for the thinking state only — brand blue
-   for dictation processing, the agent's purple for agent thinking. */
+   pill. Both identities light it for the thinking state only — brand
+   terracotta for dictation processing, the agent's amber for agent thinking. */
 .voice-pill-glow-anchor {
   position: relative;
   display: inline-flex;
@@ -233,10 +233,10 @@
 }
 
 .processing-signal-glow {
-  --signal-bright: #38bdf8;
-  --signal-core: #2563eb;
-  --signal-deep: #6366f1;
-  --signal-head: #eaf6ff;
+  --signal-bright: #f0b070;
+  --signal-core: #d97742;
+  --signal-deep: #b1461d;
+  --signal-head: #fff3e8;
   --signal-halo-opacity: 0.8;
   --signal-comet-opacity: 0.95;
   position: absolute;
@@ -247,12 +247,12 @@
   transition: opacity 220ms ease-out;
 }
 
-/* Agent Mode keeps the identical glow in its purple identity. */
+/* Agent Mode keeps the identical glow in its amber identity. */
 .processing-signal-glow[data-agent="true"] {
-  --signal-bright: #a78bfa;
-  --signal-core: #8787ff;
-  --signal-deep: #7c3aed;
-  --signal-head: #f2edff;
+  --signal-bright: #f3c07a;
+  --signal-core: #e08a4c;
+  --signal-deep: #b3541f;
+  --signal-head: #fff1e0;
 }
 
 :root:not(.dark) .processing-signal-glow {

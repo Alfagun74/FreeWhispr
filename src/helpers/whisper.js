@@ -462,7 +462,7 @@ class WhisperManager extends EventEmitter {
       }
     }
 
-    debugLogger.info("OpenWhispr dependency check", status);
+    debugLogger.info("FreeWhispr dependency check", status);
 
     // Log a summary for easy scanning
     const serverStatus = status.whisperServer.available

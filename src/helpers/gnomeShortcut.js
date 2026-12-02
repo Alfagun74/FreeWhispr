@@ -5,27 +5,27 @@ const cancelShortcutApproval = require("./gnomeCancelShortcutApproval");
 
 const { REGISTRATION } = GnomeGlobalShortcutsPortal;
 
-const DBUS_SERVICE_NAME = "com.openwhispr.App";
-const DBUS_OBJECT_PATH = "/com/openwhispr/App";
-const DBUS_INTERFACE = "com.openwhispr.App";
+const DBUS_SERVICE_NAME = "com.freewhispr.App";
+const DBUS_OBJECT_PATH = "/com/freewhispr/App";
+const DBUS_INTERFACE = "com.freewhispr.App";
 
 // Per-slot gsettings paths and display names
 const SLOT_CONFIG = {
   dictation: {
-    path: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/openwhispr/",
-    name: "OpenWhispr Toggle",
+    path: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/freewhispr/",
+    name: "FreeWhispr Toggle",
   },
   meeting: {
-    path: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/openwhispr-meeting/",
-    name: "OpenWhispr Meeting",
+    path: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/freewhispr-meeting/",
+    name: "FreeWhispr Meeting",
   },
   voiceAgent: {
-    path: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/openwhispr-voice-agent/",
-    name: "OpenWhispr Voice Assistant",
+    path: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/freewhispr-voice-agent/",
+    name: "FreeWhispr Voice Assistant",
   },
   translation: {
-    path: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/openwhispr-translation/",
-    name: "OpenWhispr Translation",
+    path: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/freewhispr-translation/",
+    name: "FreeWhispr Translation",
   },
 };
 
@@ -232,7 +232,7 @@ class GnomeShortcutManager {
   // so the entry errors silently forever and squats its key. Prune it once.
   removeRetiredAgentKeybinding() {
     const retiredPath =
-      "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/openwhispr-agent/";
+      "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/freewhispr-agent/";
     try {
       const existing = this.getExistingKeybindings();
       if (!existing.includes(retiredPath)) return;

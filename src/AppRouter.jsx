@@ -7,22 +7,10 @@ import { useControlPanelWindowDrag } from "./hooks/useControlPanelWindowDrag";
 import { useTheme } from "./hooks/useTheme";
 import { resolveMacAccessibilityReadiness } from "./utils/macAccessibilityReadiness.ts";
 import { isControlPanelWindow } from "./utils/windowContext.ts";
+import { isOnboardingCompleted, markOnboardingCompleted } from "./lib/onboardingStorage.ts";
 
 const ControlPanel = React.lazy(() => import("./components/ControlPanel.tsx"));
 const OnboardingFlow = React.lazy(() => import("./components/OnboardingFlow.tsx"));
-
-/** Written by OnboardingFlow when the first-run wizard is finished. */
-export const ONBOARDING_COMPLETED_KEY = "freewhispr.onboardingCompleted";
-
-function isOnboardingCompleted() {
-  try {
-    if (localStorage.getItem(ONBOARDING_COMPLETED_KEY) === "true") return true;
-    // A profile upgraded from an earlier build already knows the app.
-    return localStorage.getItem("onboardingCompleted") === "true";
-  } catch {
-    return false;
-  }
-}
 
 export default function AppRouter() {
   useTheme();
@@ -67,8 +55,6 @@ function MainApp() {
     void resolveMacAccessibilityReadiness({
       normalAppVisible,
       isControlPanel,
-      isSignedIn: false,
-      authSkipped: true,
     }).then((readiness) => {
       if (!cancelled && readiness) {
         window.electronAPI?.markMacAccessibilityFeaturesReady?.(readiness.expectedAccountScope);
@@ -80,12 +66,7 @@ function MainApp() {
   }, [isControlPanel, isLoading, showOnboarding]);
 
   const handleOnboardingComplete = () => {
-    try {
-      localStorage.setItem(ONBOARDING_COMPLETED_KEY, "true");
-      localStorage.setItem("onboardingCompleted", "true");
-    } catch {
-      // Storage is best effort; the wizard still closes for this session.
-    }
+    markOnboardingCompleted();
     setShowOnboarding(false);
   };
 

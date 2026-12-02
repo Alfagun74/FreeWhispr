@@ -1,7 +1,14 @@
-<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="1024" height="1024" rx="241" fill="#2056DF"/>
-<circle cx="512" cy="512" r="314" fill="#2056DF" stroke="white" stroke-width="74"/>
-<path d="M512 383V641" stroke="white" stroke-width="74" stroke-linecap="round"/>
-<path d="M627 457V568" stroke="white" stroke-width="74" stroke-linecap="round"/>
-<path d="M397 457V568" stroke="white" stroke-width="74" stroke-linecap="round"/>
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FreeWhispr">
+  <title>FreeWhispr</title>
+  <!-- FreeWhispr mark: a sound wave inside a rounded square.
+       Terracotta #C4562A tile, amber #E9A23B wave bars. Keep this geometry in
+       sync with src/components/BrandMark.tsx and scripts/generate-brand-icons.js. -->
+  <rect width="256" height="256" rx="56" fill="#C4562A" />
+  <g fill="#E9A23B">
+    <rect x="45" y="96" width="22" height="64" rx="11" />
+    <rect x="81" y="72" width="22" height="112" rx="11" />
+    <rect x="117" y="52" width="22" height="152" rx="11" />
+    <rect x="153" y="72" width="22" height="112" rx="11" />
+    <rect x="189" y="96" width="22" height="64" rx="11" />
+  </g>
 </svg>

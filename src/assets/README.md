@@ -1,29 +1,24 @@
 # Assets Directory
 
-This directory contains app icons and other assets for OpenWhispr.
+App icons, brand marks and illustrations for FreeWhispr.
 
-## Required Icons
+## Brand
 
-For proper app packaging, you'll need the following icon files:
+- `logo.svg` — the mark: an amber sound wave on a terracotta rounded square.
+  Canonical vector. Used as the page favicon and in
+  `src/components/BrandMark.tsx`, which re-draws the same geometry inline.
+- Palette: primary terracotta `#C4562A`, accent amber `#E9A23B`, warm neutrals.
+  Interface type is Inter, with Noto Sans for the remaining scripts.
 
-- `icon.icns` - macOS icon (1024x1024 recommended)
-- `icon.ico` - Windows icon (256x256 recommended)
-- `icon.png` - Linux icon (512x512 recommended)
+## Icons
 
-## Icon Specifications
+Generated from the mark by `scripts/generate-brand-icons.js`
+(`node scripts/generate-brand-icons.js`); see `resources/README.md` for the full
+table, sizes and the macOS `.icns` gap.
 
-- **macOS (.icns)**: 1024x1024 pixels, PNG format converted to ICNS
-- **Windows (.ico)**: 256x256 pixels, PNG format converted to ICO
-- **Linux (.png)**: 512x512 pixels, PNG format
-
-## Creating Icons
-
-You can create these icons using:
-
-- Online converters like https://convertio.co/
-- Design tools like Figma, Sketch, or Photoshop
-- Command line tools like ImageMagick
-
-## Placeholder
-
-Until you add your own icons, the app will use system default icons during development.
+- `icon.png` — 1024×1024, electron-builder Linux icon and favicon fallback
+- `icon.ico` — 16–256 px, electron-builder Windows icon and the Windows tray icon
+- `icon.icns` — 16–1024 px PNG members, electron-builder macOS icon
+- `iconTemplate@3x.png` — 48×48 monochrome macOS tray template
+- `openwhispr.icon/` — Apple Icon Composer bundle; `Assets.car` is compiled from
+  it by `scripts/compile-macos-icon.js` on macOS with Xcode

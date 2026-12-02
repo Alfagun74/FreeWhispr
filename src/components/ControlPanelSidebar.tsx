@@ -2,7 +2,6 @@ import React from "react";
 import { Settings } from "./icons";
 import { useTranslation } from "react-i18next";
 import { cn } from "./lib/utils";
-import type { UpsellDecision } from "../lib/upsell";
 import { useControlPanelNavItems, type ControlPanelView } from "./controlPanelNav";
 
 export type { ControlPanelView };
@@ -15,15 +14,6 @@ interface ControlPanelSidebarProps {
   onViewChange: (view: ControlPanelView) => void;
   onOpenSettings: () => void;
   updateAction?: React.ReactNode;
-  // Accepted for call-site compatibility; FreeWhispr has no accounts, plans or
-  // workspaces, so none of these render anything.
-  chatNeedsAttention?: boolean;
-  onOpenReferrals?: () => void;
-  onUpgrade?: () => void;
-  isOverLimit?: boolean;
-  isSignedIn?: boolean;
-  upsell?: UpsellDecision;
-  workspaceIntroAllowed?: boolean;
 }
 
 /** Sidebar: history, dictionary, settings. Nothing else belongs here. */
@@ -98,7 +88,10 @@ export default function ControlPanelSidebar({
           aria-label={t("sidebar.settings")}
           className={rowButtonClass}
         >
-          <Settings size={16} className="shrink-0 text-foreground/70 group-hover:text-foreground/90 dark:text-foreground/65 dark:group-hover:text-foreground/85 transition-colors duration-150" />
+          <Settings
+            size={16}
+            className="shrink-0 text-foreground/70 group-hover:text-foreground/90 dark:text-foreground/65 dark:group-hover:text-foreground/85 transition-colors duration-150"
+          />
           <span className="text-[13px] text-foreground/90 group-hover:text-foreground dark:text-foreground/85 dark:group-hover:text-foreground transition-colors duration-150">
             {t("sidebar.settings")}
           </span>

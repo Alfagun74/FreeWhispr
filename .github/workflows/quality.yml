@@ -1,0 +1,50 @@
+name: Quality
+
+on:
+  push:
+    branches: [freewhispr, main]
+  pull_request:
+    branches: [freewhispr, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks (Node 24)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check translations (en, de)
+        run: npm run i18n:check
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Check for removed vendor cloud surface
+        run: node scripts/check-no-cloud.js
+
+      - name: Verify vendored model registry
+        run: npm run model-registry:verify

@@ -720,7 +720,7 @@ class HotkeyManager extends EventEmitter {
   }
 
   // Which mouse buttons the macOS listener must swallow for these slots, and
-  // whether OpenWhispr owns Globe — if it does, macOS's own standalone Globe
+  // whether FreeWhispr owns Globe — if it does, macOS's own standalone Globe
   // action has to stand down.
   getMacNativeListenerConfig(slotNames) {
     const mouseButtons = new Set();

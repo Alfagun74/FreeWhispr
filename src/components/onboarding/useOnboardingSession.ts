@@ -1,37 +1,25 @@
 import { useCallback, useEffect, useState } from "react";
 import type { PermissionGuideId } from "../../types/permissionGuide";
 import {
-  LEGACY_ONBOARDING_STEP_KEY,
   ONBOARDING_SESSION_KEY,
   createOnboardingSession,
-  migrateLegacyOnboardingStep,
   parseOnboardingSession,
-  type OnboardingAuthPath,
   type OnboardingSession,
   type OnboardingSetupMode,
   type OnboardingStepId,
 } from "./flow";
 
+/**
+ * A saved session from this flow resumes; one from an older version (or none at
+ * all) starts the wizard from the first step, and the stale value is overwritten
+ * by the first persist below.
+ */
 function readInitialSession(): OnboardingSession {
   if (typeof window === "undefined") return createOnboardingSession();
-
-  const stored = parseOnboardingSession(localStorage.getItem(ONBOARDING_SESSION_KEY));
-  if (stored) return stored;
-
-  const session = createOnboardingSession();
-  session.currentStepId = migrateLegacyOnboardingStep(
-    localStorage.getItem(LEGACY_ONBOARDING_STEP_KEY)
+  return (
+    parseOnboardingSession(localStorage.getItem(ONBOARDING_SESSION_KEY)) ??
+    createOnboardingSession()
   );
-  if (localStorage.getItem("authenticationSkipped") === "true") {
-    session.authPath = "guest";
-  } else if (session.currentStepId !== "auth") {
-    // A legacy save mid-flow means the auth step was already behind the user.
-    // Left null, getOnboardingRoute returns ["auth"] and the reconcile clamp
-    // overwrites the migrated step before anything can restore it — the one
-    // group the legacy map exists for would always restart from scratch.
-    session.authPath = "account";
-  }
-  return session;
 }
 
 export function useOnboardingSession() {
@@ -39,9 +27,6 @@ export function useOnboardingSession() {
 
   useEffect(() => {
     localStorage.setItem(ONBOARDING_SESSION_KEY, JSON.stringify(session));
-    // AppRouter uses presence of this legacy key to distinguish an OAuth
-    // callback from a returning user. Keep it until finalization is atomic.
-    localStorage.setItem(LEGACY_ONBOARDING_STEP_KEY, session.currentStepId);
   }, [session]);
 
   const goTo = useCallback((stepId: OnboardingStepId) => {
@@ -63,20 +48,8 @@ export function useOnboardingSession() {
     });
   }, []);
 
-  const setAuthPath = useCallback((authPath: OnboardingAuthPath) => {
-    setSession((current) => ({ ...current, authPath }));
-  }, []);
-
   const setSetupMode = useCallback((setupMode: OnboardingSetupMode) => {
     setSession((current) => ({ ...current, setupMode }));
-  }, []);
-
-  const setSelfHostedRequested = useCallback((selfHostedRequested: boolean) => {
-    setSession((current) => ({ ...current, selfHostedRequested }));
-  }, []);
-
-  const setScreenContextRequested = useCallback((screenContextRequested: boolean) => {
-    setSession((current) => ({ ...current, screenContextRequested }));
   }, []);
 
   const setPermissionGuide = useCallback((permissionGuide: PermissionGuideId | null) => {
@@ -85,7 +58,6 @@ export function useOnboardingSession() {
 
   const clearSession = useCallback(() => {
     localStorage.removeItem(ONBOARDING_SESSION_KEY);
-    localStorage.removeItem(LEGACY_ONBOARDING_STEP_KEY);
   }, []);
 
   return {
@@ -93,10 +65,7 @@ export function useOnboardingSession() {
     setSession,
     goTo,
     goBack,
-    setAuthPath,
     setSetupMode,
-    setSelfHostedRequested,
-    setScreenContextRequested,
     setPermissionGuide,
     clearSession,
   };

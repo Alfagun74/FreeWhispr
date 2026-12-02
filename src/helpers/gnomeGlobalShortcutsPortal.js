@@ -379,7 +379,7 @@ class GnomeGlobalShortcutsPortal {
   }
 
   _newToken() {
-    return `openwhispr_${crypto.randomUUID().replace(/-/g, "_")}`;
+    return `freewhispr_${crypto.randomUUID().replace(/-/g, "_")}`;
   }
 
   _requestPath(token) {

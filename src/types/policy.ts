@@ -1,10 +1,10 @@
 import type { InferenceMode } from "./electron";
 
 /**
- * Organization policy delivered by the OpenWhispr API and enforced by the app.
+ * Organization policy delivered by the FreeWhispr API and enforced by the app.
  *
- * Mirrors the canonical schema in `openwhispr-api/lib/policy-schema.ts` and
- * `openwhispr-admin/lib/policy-schema.ts` — keep the three in sync. Mode ids are
+ * Mirrors the canonical schema in `freewhispr-api/lib/policy-schema.ts` and
+ * `freewhispr-admin/lib/policy-schema.ts` — keep the three in sync. Mode ids are
  * validated strictly; BYOK provider ids are validated shape-only (see
  * `allowedByokProviders`) so the server enum can grow ahead of this build.
  */
@@ -51,7 +51,7 @@ export interface OrgPolicy {
     apiAccessEnabled?: boolean;
     /**
      * Retired agent-memory gate: the API stopped using it when it removed
-     * assistant memory (openwhispr-api#243), but older API versions may still
+     * assistant memory (freewhispr-api#243), but older API versions may still
      * send it. The app ignores it.
      */
     memoryEnabled?: boolean;

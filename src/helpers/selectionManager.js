@@ -883,7 +883,7 @@ class SelectionManager {
   async _captureViaClipboard(sendCopy, expectedTarget) {
     const original = this.clipboardManager._saveClipboard();
     const beforeWrite = this.clipboardManager._readClipboardTextAll();
-    const sentinel = `__OPENWHISPR_SELECTION_${crypto.randomUUID()}__`;
+    const sentinel = `__FREEWHISPR_SELECTION_${crypto.randomUUID()}__`;
     this.clipboardManager._writeClipboardTextAll(sentinel);
     const afterWrite = this.clipboardManager._readClipboardTextAll();
     // macOS and Windows have one clipboard backend: observing the sentinel

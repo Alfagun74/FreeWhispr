@@ -1,151 +1,149 @@
-<p align="center">
-  <img src="src/assets/logo.svg" alt="OpenWhispr" width="120" />
-</p>
+# FreeWhispr
 
-<h1 align="center">OpenWhispr</h1>
+Local-first desktop dictation. Press a hotkey, speak, and the transcript is pasted
+at your cursor.
 
-<p align="center">
-  <a href="https://github.com/OpenWhispr/openwhispr/blob/main/LICENSE"><img src="https://img.shields.io/github/license/OpenWhispr/openwhispr?style=flat" alt="License" /></a>
-  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey?style=flat" alt="Platform" />
-  <a href="https://github.com/OpenWhispr/openwhispr/releases/latest"><img src="https://img.shields.io/github/v/release/OpenWhispr/openwhispr?style=flat&sort=semver" alt="GitHub release" /></a>
-  <a href="https://github.com/OpenWhispr/openwhispr/releases"><img src="https://img.shields.io/github/downloads/OpenWhispr/openwhispr/total?style=flat&color=blue" alt="Downloads" /></a>
-  <a href="https://github.com/OpenWhispr/openwhispr/stargazers"><img src="https://img.shields.io/github/stars/OpenWhispr/openwhispr?style=flat" alt="GitHub stars" /></a>
-</p>
+FreeWhispr is an independent, reduced fork of
+[OpenWhispr](https://github.com/OpenWhispr/openwhispr) 1.12.2. It keeps the
+dictation path and throws away the account system, the vendor cloud, team features,
+meetings, notes, agents, skills and premium. There is no sign-in, no subscription
+and no telemetry.
 
-<p align="center">
-  The open-source and free alternative to WisprFlow and Granola.<br/>
-  Privacy-first voice-to-text dictation with AI agents, meeting transcription, and notes. Cross-platform for macOS, Windows, and Linux.
-</p>
+**Status:** active rebuild from the 1.12.2 base. The scope below is the target; see
+[ARCHITECTURE.md](ARCHITECTURE.md) and the acceptance checklist in
+[docs/FREEWHISPR/verification.md](docs/FREEWHISPR/verification.md).
 
-<p align="center">
-  <a href="https://openwhispr.com">Website</a> &middot;
-  <a href="https://docs.openwhispr.com">Docs</a> &middot;
-  <a href="https://github.com/OpenWhispr/openwhispr/releases/latest">Download</a> &middot;
-  <a href="https://docs.openwhispr.com/api/overview">API</a> &middot;
-  <a href="https://github.com/OpenWhispr/openwhispr/blob/main/CHANGELOG.md">Changelog</a>
-</p>
+## How it works
 
----
+1. Focus the app you want to type into.
+2. Press the dictation hotkey.
+3. Speak.
+4. Press the hotkey again (or release it, depending on the activation mode).
+5. FreeWhispr transcribes the audio and pastes the text at the cursor.
 
-OpenWhispr turns your voice into text, notes, and actions from your desktop. Press a hotkey, speak, and your words appear at your cursor. Choose between fully private offline transcription with local speech-to-text models like Orukeet, Whisper, NVIDIA Parakeet, and Cohere Transcribe — where your audio never leaves your device — or cloud processing for speed. No data collection, no telemetry, fully open source.
+History keeps the last transcripts locally. The dictionary holds your own words
+(names, jargon, product names) and is passed to the transcriber as prompt hints.
+Nothing is learned behind your back.
 
-## Download
+## Privacy
 
-| Platform              | Download                                                                                                                                                                                                                                                                                  |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| macOS (Apple Silicon) | [`.dmg`](https://github.com/OpenWhispr/openwhispr/releases/latest)                                                                                                                                                                                                                        |
-| macOS (Intel) \*      | [`.dmg`](https://github.com/OpenWhispr/openwhispr/releases/latest)                                                                                                                                                                                                                        |
-| Windows               | [`.exe`](https://github.com/OpenWhispr/openwhispr/releases/latest)                                                                                                                                                                                                                        |
-| Linux                 | [`.AppImage`](https://github.com/OpenWhispr/openwhispr/releases/latest) / [`.deb`](https://github.com/OpenWhispr/openwhispr/releases/latest) / [`.rpm`](https://github.com/OpenWhispr/openwhispr/releases/latest) / [`.tar.gz`](https://github.com/OpenWhispr/openwhispr/releases/latest) |
-
-\* On Intel Macs, live speaker identification and voice fingerprinting are unavailable: they depend on ONNX Runtime, which [stopped shipping macOS x86_64 binaries in 1.24](https://github.com/microsoft/onnxruntime/releases/tag/v1.24.1). Meetings still record and transcribe normally, and notes search falls back to keyword matching instead of semantic search.
-
-On macOS or x86_64 Linux, you can also install the community-maintained [Homebrew cask](https://formulae.brew.sh/cask/openwhispr):
-
-```bash
-brew install --cask openwhispr
-```
+- **No account.** No sign-up, email, token, workspace or invite.
+- **No vendor cloud.** FreeWhispr does not call `openwhispr.com`,
+  `openwhispr.ai`, an auth server or a billing API. `node
+  scripts/check-no-cloud.js` is the CI guard.
+- **Local by default.** Speech-to-text runs on your machine with whisper.cpp plus
+  the bundled VAD model. Audio never leaves the device unless you explicitly
+  choose a provider.
+- **Your key, your provider.** If you want a hosted model, enter your own API key
+  for OpenAI, Groq, xAI, Mistral, Gemini, Corti, Tinfoil, Deepgram, AssemblyAI,
+  OpenRouter, Sarvam or ElevenLabs. The key is stored locally and is sent only to
+  that provider. There is no FreeWhispr proxy.
+- **Local data.** History, dictionary, settings and audio live on the device
+  (SQLite and the app's userData directory). Deleting history or audio deletes it.
 
 ## Features
 
-- **Voice dictation** — global hotkey to dictate into any app with automatic pasting
-- **Dictation translation** — dedicated hotkey to dictate in one language and paste the text in another
-- **AI agent** — talk to GPT-5, Claude, Gemini, Groq, Tinfoil, OpenRouter, or local models with a named voice assistant
-- **Voice Assistant hotkey** — dedicated hotkey that sends what you say straight to your AI assistant as a command, no wake word needed and no cleanup pass; highlighted text is edited in place. With auto-paste enabled, answers paste at a focused text cursor or stream into a floating panel and copy to the clipboard when no writable cursor is available. You can also opt in to sending a screenshot of your current screen as context
-- **Meeting transcription** — auto-detect Zoom, Teams, and FaceTime calls with live speaker diarization, voice fingerprinting, and Google, Microsoft, or Apple Calendar integration
-- **Local speaker diarization** — on-device speaker labelling with voice fingerprint recognition across meetings, no cloud required
-- **Notes** — create, organize, and search notes with folders, semantic search, cloud sync, and AI actions
-- **Team spaces & sharing** — free for signed-in users; share notes on the web with link, domain, or invite-only visibility, and collaborate in team spaces with roles, invitations, and server-enforced membership
-- **Audio import** — transcribe existing audio and video: drag in files, batch-upload, or paste a YouTube/audio URL, with optional speaker detection
-- **Local or cloud — your choice** — all core features (transcription, AI reasoning, speaker diarization, semantic search) work with local models or cloud providers — including GPU-accelerated local Whisper on Metal, CUDA, and Vulkan (AMD/Intel)
-- **Enterprise controls** — enforce organization policy, company SSO and SCIM, and centrally managed Amazon Bedrock or Azure OpenAI access without distributing cloud keys
-- **Public API & MCP** — manage notes and transcriptions programmatically or connect your AI assistant via the [MCP server](https://docs.openwhispr.com/integrations/mcp)
+- Hotkey-driven dictation with hold-to-talk or toggle mode.
+- Local whisper.cpp transcription with the VAD model; no cloud fallback.
+- Optional BYO-key transcription providers.
+- History with searchable transcripts and per-entry audio (retention
+  configurable).
+- Personal dictionary (prompt hints only, no auto-learn).
+- Settings limited to what the app does: model and provider, hotkey, behaviour,
+  history and retention, appearance, privacy.
+- English and German UI.
+- Windows, macOS and Linux.
 
-## Free vs. paid
+## Install (unsigned builds)
 
-OpenWhispr is MIT-licensed. Everything that runs on your device is free, with no account and no word limit:
+FreeWhispr ships **unsigned**. There is no code-signing certificate and no Apple
+notarization. The operating system will warn you; that is expected.
 
-| Free from OpenWhispr (on-device or your own keys) | Free OpenWhispr Cloud | Paid Cloud plans |
-| --- | --- | --- |
-| Local transcription (Whisper, Parakeet, Cohere, Orukeet) | 2,000 hosted words/week | Unlimited cloud transcription |
-| Local AI models and the local AI agent | 5 hours of meeting recordings/month | 20 hours/month (Pro) or unlimited (Business) meeting recordings |
-| Local speaker diarization | Teamspaces for signed-in users | Sync across devices |
-| Local notes, folders, and semantic search\* | | Public note links |
-| Custom dictionary and 100+ languages | | Personal API access and MCP integration |
-| Cloud transcription with your own API keys (provider charges and limits apply) | | Mobile app, workspace roles, and SSO |
+### Windows
 
-The free Cloud allowance is 2,000 words/week and 5 hours of meeting recordings/month; the remaining Cloud features in the third column require a paid plan. Teamspaces are free for signed-in users; creating a team inside a workspace requires the Business plan. See **Settings → Plans** in the app for current pricing.
+Download `FreeWhispr-<version>-win-x64.exe` from the releases page and run it. If
+SmartScreen says *Windows protected your PC*, click **More info → Run anyway**.
+The installer is not Authenticode-signed. Compare the SHA-256 hash with the one
+published on the release page before running it.
 
-\* On Intel Macs, notes search falls back to keyword matching instead of semantic search.
+### macOS
 
-## Quick start
+Download `FreeWhispr-<version>-mac-<arch>.dmg`, open it and copy the app to
+`/Applications`. Gatekeeper will say *"FreeWhispr" cannot be opened because the
+developer cannot be verified*. Right-click the app → **Open** → **Open**, or run:
 
 ```bash
-git clone https://github.com/OpenWhispr/openwhispr.git
-cd openwhispr
-npm install
-npm run dev
+xattr -dr com.apple.quarantine /Applications/FreeWhispr.app
 ```
 
-Requires Node.js 24+. See the [full documentation](https://docs.openwhispr.com/quickstart) for setup guides, platform-specific instructions, and build details.
+The app is not notarized and `spctl` will reject it. Building from source is the
+only way to get a locally signed build.
 
-The list of models the desktop app offers lives in [`model-registry`](model-registry/); see its [`CONTRIBUTING.md`](model-registry/CONTRIBUTING.md) to add or correct a model.
+### Linux
 
-The commands above run the desktop application, which remains at the repository root. The Expo mobile application lives in [`openwhispr-mobile`](openwhispr-mobile/) with its own dependencies, lockfile, build configuration, and release process. See the [mobile README](openwhispr-mobile/README.md) for its setup instructions.
+Download the `.AppImage` or `.deb`. The AppImage may need `chmod +x` first:
 
-## Documentation
+```bash
+chmod +x FreeWhispr-<version>-linux-x86_64.AppImage
+./FreeWhispr-<version>-linux-x86_64.AppImage
+```
 
-Visit **[docs.openwhispr.com](https://docs.openwhispr.com)** for:
+Because builds are unsigned, auto-update is best-effort and may not work on macOS.
+Reinstall a newer release if the updater refuses.
 
-- [Getting started](https://docs.openwhispr.com/quickstart)
-- [Platform guides](https://docs.openwhispr.com/platform/macos) (macOS, Windows, Linux)
-- [API reference](https://docs.openwhispr.com/api/overview)
-- [MCP server setup](https://docs.openwhispr.com/integrations/mcp)
-- [Troubleshooting](https://docs.openwhispr.com/troubleshooting)
+## Development
 
-Repo examples:
+Requirements: Node.js 24 (`.nvmrc`) and npm. Native helpers for your platform are
+downloaded/compiled by the scripts below.
 
-- [Custom ASR shim](examples/custom-asr-shim/) for Self-Hosted transcription against non-OpenAI-compatible ASR APIs
+```bash
+npm ci
+npm run dev                 # Vite renderer + Electron main with dev tools
+npm run download:whisper-cpp
+npm run download:llama-server
+npm run download:whisper-vad-model
+npm run build:renderer      # build the renderer bundle
+```
 
-## Tech stack
+### Checks
 
-React 19, TypeScript, Tailwind CSS v4, Electron 41, better-sqlite3, whisper.cpp, sherpa-onnx, shadcn/ui
+```bash
+npm run i18n:check          # only en + de are supported
+npm run typecheck
+npm run lint
+npm test
+node scripts/check-no-cloud.js
+npm run model-registry:verify
+```
 
-## Star History
+Do not regenerate `package-lock.json` with a different Node major. The model
+catalog is vendored in [`model-registry/`](model-registry/); updates go through
+`npm run model-registry:sync` and are verified in CI.
 
-[![Star History Chart](https://api.star-history.com/svg?repos=OpenWhispr/openwhispr&type=date&legend=top-left)](https://www.star-history.com/#OpenWhispr/openwhispr&type=date&legend=top-left)
+### Packaging
 
-## Sponsors
+```bash
+npx electron-builder --win --publish never
+npx electron-builder --linux AppImage deb --publish never
+npx electron-builder --mac dmg --publish never
+```
 
-<p align="center">
-  <a href="https://console.neon.tech/app/?promo=openwhispr">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://neon.com/brand/neon-logo-dark-color.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://neon.com/brand/neon-logo-light-color.svg">
-      <img width="250" alt="Neon" src="https://neon.com/brand/neon-logo-light-color.svg">
-    </picture>
-  </a>
-</p>
+Set `CSC_IDENTITY_AUTO_DISCOVERY=false` for unsigned builds. CI runs the same
+commands from [.github/workflows/build.yml](.github/workflows/build.yml).
 
-<p align="center"><a href="https://console.neon.tech/app/?promo=openwhispr">Neon</a> is the serverless Postgres platform powering OpenWhispr Cloud.</p>
+## Architecture
 
-## Contributing
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the process layout, the dictation
+pipeline and where data lives. The rebuild decisions and IPC surface are in
+[docs/FREEWHISPR/](docs/FREEWHISPR/).
 
-We welcome contributions. Fork the repo, create a feature branch, and open a pull request. See the [contributing guide](https://docs.openwhispr.com/contributing) for development setup and guidelines.
+## License and attribution
 
-## License
+FreeWhispr is released under the MIT License. See [LICENSE](LICENSE).
 
-[MIT](LICENSE) — free for personal and commercial use.
+It is a fork of OpenWhispr (https://github.com/OpenWhispr/openwhispr), MIT licensed,
+based on version 1.12.2 (commit `118d4598c`). The upstream copyright notice is
+preserved. See [NOTICE](NOTICE) for the full attribution.
 
-## Acknowledgments
-
-- **[OpenAI Whisper](https://github.com/openai/whisper)** — speech recognition model powering local and cloud transcription
-- **[whisper.cpp](https://github.com/ggerganov/whisper.cpp)** — high-performance C++ implementation for local processing
-- **[NVIDIA Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3)** — fast multilingual ASR model
-- **[sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)** — cross-platform ONNX runtime for Parakeet inference
-- **[Hugging Face](https://huggingface.co/)** — model hub hosting Whisper, Parakeet, and embedding model weights
-- **[llama.cpp](https://github.com/ggerganov/llama.cpp)** — local LLM inference for AI text processing
-- **[Electron](https://www.electronjs.org/)** — cross-platform desktop framework
-- **[React](https://react.dev/)** — UI component library
-- **[shadcn/ui](https://ui.shadcn.com/)** — accessible components built on Radix primitives
-- **[Neon](https://console.neon.tech/app/?promo=openwhispr)** — serverless Postgres powering OpenWhispr Cloud
+FreeWhispr is an independent fork and is not affiliated with, endorsed by or
+sponsored by the OpenWhispr project or its maintainers.

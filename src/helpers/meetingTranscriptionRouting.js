@@ -62,12 +62,12 @@ export function resolveMeetingTranscriptionOptions({
     };
   }
 
-  if (transcriptionMode === "openwhispr") {
+  if (transcriptionMode === "freewhispr") {
     const provider = managedProviders?.[0] ?? DEFAULT_MANAGED_PROVIDER;
     return {
       provider: `${provider.id}-realtime`,
       model: resolveModel(provider, selectedModel),
-      mode: "openwhispr",
+      mode: "freewhispr",
       language: getProviderLanguageHint(provider.id, language),
     };
   }

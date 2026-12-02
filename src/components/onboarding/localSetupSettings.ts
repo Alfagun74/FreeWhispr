@@ -1,8 +1,7 @@
 // Writes onboarding's "We recommend these settings" choice into Settings on
 // Proceed. A row that is switched off, unavailable on this computer or hidden by
-// policy is written off on this device with no model, never left on the Cloud
-// default: a signed-in profile's untouched scopes otherwise answer on OpenWhispr
-// Cloud (note formatting and chat have no on/off switch of their own). A row
+// policy is written off on this device with no model, never left on a cloud
+// default: an untouched profile's scopes otherwise keep their cloud routing. A row
 // still downloading at Proceed is written off the same way and switched on when
 // its model lands, unless Settings changed it meanwhile.
 import type { InferenceScope } from "../../config/inferenceScopes";

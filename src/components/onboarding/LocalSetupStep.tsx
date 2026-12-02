@@ -1,10 +1,8 @@
 // "We recommend these settings": the local setup card. It shows what the app
-// read about this computer, the three picks (dictation, cleanup, assistant) with
-// what each does, and one button that downloads them in turn. Proceed
-// opens once dictation is on disk; cleanup and the assistant can finish in the
-// background. The page title and subtitle belong to OnboardingFlow, which names
-// the computer and the languages with the same helpers (localSetupLabels.ts).
-// Settings are only written by onProceed.
+// read about this computer, the dictation model row and one button that downloads
+// it. Proceed opens once the model is on disk. The page title and subtitle belong
+// to OnboardingFlow, which names the computer and the languages with the same
+// helpers (localSetupLabels.ts). Settings are only written by onProceed.
 import { useMemo, useState, type ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "../ui/button";
@@ -585,10 +583,9 @@ export function LocalSetupStep({
 }
 
 /**
- * The card's frame while the plan is still being worked out (the computer or
- * policy read hasn't landed). It has the real card's panels at their heights for
- * three rows, so nothing moves when the card fills in. With a message (the
- * policy couldn't be read), the rows' panel says so instead of staying blank.
+ * The card's frame while the plan is still being worked out (the computer read
+ * hasn't landed). It has the real card's panels at their heights, so nothing moves
+ * when the card fills in.
  */
 export function LocalSetupStepPlaceholder({ message }: { message?: string }): ReactElement {
   return (

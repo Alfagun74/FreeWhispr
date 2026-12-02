@@ -22,7 +22,7 @@ import { usePolicyStore } from "../stores/policyStore";
 import { isScreenContextAllowed } from "../stores/policyRules";
 import { resolveDictationToneStyle, type ToneAppCategory } from "../config/toneStyle";
 import { selectionEditToneSentence } from "../config/prompts/toneStyle";
-import type { ChatImageAttachment } from "../components/chat/types";
+import type { ChatImageAttachment } from "../types/chatImage";
 
 /** Null means the instruction asks about the selection; answer it in chat. */
 export async function editSelectedText(
@@ -46,7 +46,7 @@ export async function editSelectedText(
     isProviderImageWired: providerSupportsImages,
   });
   const provider = resolveModeProvider({
-    isCloud: settings.isSignedIn && target.mode === "openwhispr",
+    isCloud: settings.isSignedIn && target.mode === "freewhispr",
     mode: target.mode,
     provider: target.provider,
   });
@@ -57,7 +57,7 @@ export async function editSelectedText(
       : undefined;
   // Cloud's vision chain can omit a nonce, and /reason does not expose its
   // finish reason. JSON rejects interrupted strings without server finish metadata.
-  const usesJsonResponse = local || (provider === "openwhispr" && Boolean(screenContext));
+  const usesJsonResponse = local || (provider === "freewhispr" && Boolean(screenContext));
   const marker = usesJsonResponse ? "" : createSelectionCompletionMarker();
   const dictionary = getDictionaryHintWords(settings);
   const toneSentence = settings.toneStyleEnabled

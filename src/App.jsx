@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import "./index.css";
 import { useToast } from "./components/ui/useToast";
@@ -8,22 +8,16 @@ import { useWindowDrag } from "./hooks/useWindowDrag";
 import { useLinuxPillInteractivity } from "./hooks/useLinuxPillInteractivity";
 import { useWindowsPillShape } from "./hooks/useWindowsPillShape";
 import { useAudioRecording } from "./hooks/useAudioRecording";
-import { useOnboardingAssistantDemo } from "./hooks/useOnboardingAssistantDemo";
 import { useLiveTranscriptPanel } from "./hooks/useLiveTranscriptPanel";
 import { useMainWindowSizeOwner } from "./hooks/useMainWindowSizeOwner";
 import { useMainProcessNotifications } from "./hooks/useMainProcessNotifications";
 import { useListeningEntrancePhase } from "./hooks/useListeningEntrancePhase";
 import { useWindowResizeCompensation } from "./hooks/useWindowResizeCompensation";
 import { useSettingsStore } from "./stores/settingsStore";
-import { isAgentAllowed } from "./stores/policyRules";
-import { usePolicyStore } from "./stores/policyStore";
-import { useTranscriptionContextAllowed } from "./hooks/usePolicy";
-import { meetingStartRefusalKey } from "./helpers/trayActionPolicy";
 import { VoicePill } from "./components/dictation/VoicePill";
 import { LiveTranscriptPanel } from "./components/dictation/LiveTranscriptPanel";
 import { VoiceModePanelCore } from "./components/dictation/VoiceModePanelCore";
 import { PillTooltip } from "./components/dictation/PillTooltip";
-import { PillCommandMenu } from "./components/dictation/PillCommandMenu";
 import { LiquidCancelButton } from "./components/dictation/LiquidCancelButton";
 import { createMainWindowResizeCoordinator } from "./utils/mainWindowResizeCoordinator";
 import {
@@ -54,7 +48,6 @@ const UNMOUNTED_RESIZE = {
 
 export default function App() {
   const [isHovered, setIsHovered] = useState(false);
-  const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false);
   const buttonRef = useRef(null);
   const pillPresenceRef = useRef(null);
   const { toast, dismiss, toastCount, dictationErrorActionCount, dismissByPresentation } =
@@ -111,9 +104,6 @@ export default function App() {
   useWindowResizeCompensation();
   useMainProcessNotifications({ toast, dismiss, t });
 
-  const agentAllowed = usePolicyStore(isAgentAllowed);
-  const meetingAllowed = useTranscriptionContextAllowed("meeting");
-
   const mainWindowResizeCoordinatorRef = useRef(null);
   useEffect(() => {
     // Created in the effect, not lazily during render: React StrictMode's
@@ -153,24 +143,11 @@ export default function App() {
   // cycle; it is read only at event time, never during render.
   const liveTranscriptApiRef = useRef(null);
 
-  // Demo sessions only exist while onboarding is incomplete — skip the IPC otherwise.
-  const publishOnboardingDemoEvent = useCallback((event) => {
-    if (localStorage.getItem("onboardingCompleted") === "true") return;
-    window.electronAPI?.publishOnboardingDemoEvent?.(event);
-  }, []);
-  const runOnboardingAssistantDemo = useOnboardingAssistantDemo(
-    useCallback(
-      (event) => publishOnboardingDemoEvent({ ...event, kind: "assistant" }),
-      [publishOnboardingDemoEvent]
-    )
-  );
-
   const handleDictationError = React.useCallback(() => {
     liveTranscriptApiRef.current?.dismissForError();
   }, []);
 
   const handleDictationToggle = React.useCallback(() => {
-    setIsCommandMenuOpen(false);
     if (!liveTranscriptApiRef.current?.openRef.current) {
       setWindowInteractivity(false);
     }
@@ -178,8 +155,6 @@ export default function App() {
 
   const recording = useAudioRecording(toast, {
     onToggle: handleDictationToggle,
-    onDemoEvent: publishOnboardingDemoEvent,
-    onOnboardingAssistantCommand: runOnboardingAssistantDemo,
     dismissDictationError,
     onDictationError: handleDictationError,
     onShowTranscript: (text) => liveTranscriptApiRef.current?.showFinalText(text),
@@ -251,7 +226,6 @@ export default function App() {
     requestMainWindowSize,
     dictationErrorActionCount,
     toastCount,
-    isCommandMenuOpen,
     isCompactPill: windowFitsCompactPill,
     isDictationActive: isRecording || isVisuallyProcessing,
     liveTranscriptOpen: liveTranscript.open,
@@ -260,12 +234,12 @@ export default function App() {
   });
 
   useEffect(() => {
-    if (isCommandMenuOpen || toastCount > 0 || liveTranscript.mounted) {
+    if (toastCount > 0 || liveTranscript.mounted) {
       setWindowInteractivity(true);
     } else if (!isHovered) {
       setWindowInteractivity(false);
     }
-  }, [isCommandMenuOpen, isHovered, toastCount, liveTranscript.mounted, setWindowInteractivity]);
+  }, [isHovered, toastCount, liveTranscript.mounted, setWindowInteractivity]);
 
   useEffect(() => {
     if (isRecording && dictationErrorActionCount > 0) {
@@ -305,23 +279,6 @@ export default function App() {
     return () => unsubscribe?.();
   }, [isRecording, isPreparing, isProcessing, cancelRecording, cancelProcessing]);
 
-  // Every tray refusal surfaces the pill first, so the message is visible even
-  // when the pill was hidden. useTrayQuickActions decides when one is needed.
-  const refuse = useCallback(
-    (messageKey) => {
-      void window.electronAPI?.showDictationPanel?.();
-      toast({ title: t(messageKey), variant: "default" });
-    },
-    [toast, t]
-  );
-
-  // The meeting hotkey and tray item start in main, which refuses under policy.
-  useEffect(
-    () =>
-      window.electronAPI?.onMeetingStartRefused?.((code) => refuse(meetingStartRefusalKey(code))),
-    [refuse]
-  );
-
   // Auto-hide the floating icon when idle (setting enabled or dictation cycle completed)
   useEffect(() => {
     let hideTimeout;
@@ -360,9 +317,7 @@ export default function App() {
   useEffect(() => {
     const handleKeyPress = (e) => {
       if (e.key === "Escape") {
-        if (isCommandMenuOpen) {
-          setIsCommandMenuOpen(false);
-        } else if (isRecording) {
+        if (isRecording) {
           cancelRecording();
         } else if (isPreparing) {
           cancelRecording();
@@ -377,7 +332,6 @@ export default function App() {
     document.addEventListener("keydown", handleKeyPress);
     return () => document.removeEventListener("keydown", handleKeyPress);
   }, [
-    isCommandMenuOpen,
     isRecording,
     isPreparing,
     isProcessing,
@@ -454,7 +408,6 @@ export default function App() {
         isAgentThinking: voiceActivity.isAgentThinking,
       })
     ) {
-      setIsCommandMenuOpen(false);
       toggleListening();
     }
   };
@@ -485,7 +438,7 @@ export default function App() {
 
   const pillWindowShape = {
     pillRef: pillPresenceRef,
-    captureWindow: isCommandMenuOpen || toastCount > 0 || panelMounted || isDragging,
+    captureWindow: toastCount > 0 || panelMounted || isDragging,
     pillInteractive: pillIsInteractive && !pillVisuallySuppressed,
   };
   useLinuxPillInteractivity(pillWindowShape);
@@ -515,9 +468,7 @@ export default function App() {
           onMouseLeave={() => {
             setIsHovered(false);
             if (!pillIsInteractive) return;
-            if (!isCommandMenuOpen) {
-              setWindowInteractivity(false);
-            }
+            setWindowInteractivity(false);
           }}
         >
           <PillTooltip
@@ -551,7 +502,6 @@ export default function App() {
                   setHasDragged(false);
                   return;
                 }
-                setIsCommandMenuOpen(false);
                 setDragStartPos({ x: e.clientX, y: e.clientY });
                 setHasDragged(false);
                 handleMouseDown(e);
@@ -583,14 +533,6 @@ export default function App() {
                 event.preventDefault();
                 activateVoicePill();
               }}
-              onContextMenu={(e) => {
-                if (panelMounted) return;
-                e.preventDefault();
-                if (!hasDragged) {
-                  setWindowInteractivity(true);
-                  setIsCommandMenuOpen((prev) => !prev);
-                }
-              }}
             />
           </PillTooltip>
           <LiquidCancelButton
@@ -608,43 +550,6 @@ export default function App() {
             }}
             onFusedSkinChange={setCancelSkinActive}
           />
-          {!panelMounted && isCommandMenuOpen && (
-            <PillCommandMenu
-              buttonRef={buttonRef}
-              align={voicePillPopoverAlign}
-              isRecording={isRecording}
-              agentAllowed={agentAllowed}
-              meetingAllowed={meetingAllowed}
-              isHovered={isHovered}
-              setWindowInteractivity={setWindowInteractivity}
-              onToggleListening={() => {
-                toggleListening();
-              }}
-              onAskAssistant={() => {
-                setIsCommandMenuOpen(false);
-                void window.electronAPI?.openAgentWindow?.();
-              }}
-              onStartMeeting={() => {
-                setIsCommandMenuOpen(false);
-                // Main refuses under policy before the start reaches the
-                // engine, so it never sends meeting-start-refused for this.
-                void window.electronAPI?.startManualMeeting?.().then((result) => {
-                  if (
-                    result?.code === "POLICY_MEETING_RECORDING_DISABLED" ||
-                    result?.code === "POLICY_UNRESOLVABLE"
-                  ) {
-                    refuse(meetingStartRefusalKey(result.code));
-                  }
-                });
-              }}
-              onHide={() => {
-                setIsCommandMenuOpen(false);
-                setWindowInteractivity(false);
-                handleClose();
-              }}
-              onClose={() => setIsCommandMenuOpen(false)}
-            />
-          )}
         </div>
       </div>
 

@@ -4,7 +4,7 @@ set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-echo "This script will stop OpenWhispr, remove the installed app, and delete caches, databases, and preferences."
+echo "This script will stop FreeWhispr, remove the installed app, and delete caches, databases, and preferences."
 read -r -p "Continue with the full uninstall? [y/N]: " confirm
 if [[ ! "$confirm" =~ ^[Yy]$ ]]; then
   echo "Aborted."
@@ -19,50 +19,50 @@ remove_target() {
   fi
 }
 
-echo "Stopping running OpenWhispr/Electron processes..."
-pkill -f "OpenWhispr" 2>/dev/null || true
+echo "Stopping running FreeWhispr/Electron processes..."
+pkill -f "FreeWhispr" 2>/dev/null || true
 pkill -f "open-whispr" 2>/dev/null || true
-pkill -f "Electron Helper.*OpenWhispr" 2>/dev/null || true
+pkill -f "Electron Helper.*FreeWhispr" 2>/dev/null || true
 
-echo "Removing /Applications/OpenWhispr.app (requires admin)..."
-remove_target "/Applications/OpenWhispr.app"
+echo "Removing /Applications/FreeWhispr.app (requires admin)..."
+remove_target "/Applications/FreeWhispr.app"
 
 echo "Purging Application Support data..."
-remove_target "$HOME/Library/Application Support/OpenWhispr"
+remove_target "$HOME/Library/Application Support/FreeWhispr"
 remove_target "$HOME/Library/Application Support/open-whispr"
-remove_target "$HOME/Library/Application Support/OpenWhispr-development"
-remove_target "$HOME/Library/Application Support/OpenWhispr-staging"
-remove_target "$HOME/Library/Application Support/com.openwhispr"
-remove_target "$HOME/Library/Application Support/com.openwhispr.OpenWhispr"
-remove_target "$HOME/.openwhispr/cli-bridge.json"
+remove_target "$HOME/Library/Application Support/FreeWhispr-development"
+remove_target "$HOME/Library/Application Support/FreeWhispr-staging"
+remove_target "$HOME/Library/Application Support/com.freewhispr"
+remove_target "$HOME/Library/Application Support/com.freewhispr.FreeWhispr"
+remove_target "$HOME/.freewhispr/cli-bridge.json"
 
 echo "Removing caches, logs, and saved state..."
 remove_target "$HOME/Library/Caches/open-whispr"
 remove_target "$HOME/Library/Caches/open-whispr-updater"
 # Current bundle ID first, then the ones older releases used
-for bundle_id in com.gizmolabs.openwhispr com.herotools.openwispr com.openwhispr.OpenWhispr; do
+for bundle_id in com.gizmolabs.freewhispr com.herotools.openwispr com.freewhispr.FreeWhispr; do
   remove_target "$HOME/Library/Caches/$bundle_id"
   remove_target "$HOME/Library/Caches/$bundle_id.ShipIt"
   remove_target "$HOME/Library/HTTPStorages/$bundle_id"
   remove_target "$HOME/Library/Preferences/$bundle_id.plist"
   remove_target "$HOME/Library/Saved Application State/$bundle_id.savedState"
 done
-remove_target "$HOME/Library/Preferences/com.openwhispr.helper.plist"
-remove_target "$HOME/Library/Logs/OpenWhispr"
+remove_target "$HOME/Library/Preferences/com.freewhispr.helper.plist"
+remove_target "$HOME/Library/Logs/FreeWhispr"
 
 echo "Cleaning temporary files..."
 shopt -s nullglob
-for tmp in /tmp/openwhispr*; do
+for tmp in /tmp/freewhispr*; do
   remove_target "$tmp"
 done
-for crash in "$HOME/Library/Application Support/CrashReporter"/OpenWhispr_*; do
+for crash in "$HOME/Library/Application Support/CrashReporter"/FreeWhispr_*; do
   remove_target "$crash"
 done
 shopt -u nullglob
 
-read -r -p "Remove downloaded models and the local search index (~/.cache/openwhispr, ~/.cache/whisper, ~/Library/Application Support/whisper)? [y/N]: " wipe_models
+read -r -p "Remove downloaded models and the local search index (~/.cache/freewhispr, ~/.cache/whisper, ~/Library/Application Support/whisper)? [y/N]: " wipe_models
 if [[ "$wipe_models" =~ ^[Yy]$ ]]; then
-  remove_target "$HOME/.cache/openwhispr"
+  remove_target "$HOME/.cache/freewhispr"
   remove_target "$HOME/.cache/whisper"
   remove_target "$HOME/Library/Application Support/whisper"
 fi
@@ -79,9 +79,9 @@ fi
 cat <<'EOF'
 macOS keeps microphone, screen recording, and accessibility approvals even after files are removed.
 Reset them if you want a truly fresh start:
-  tccutil reset Microphone com.gizmolabs.openwhispr
-  tccutil reset Accessibility com.gizmolabs.openwhispr
-  tccutil reset ScreenCapture com.gizmolabs.openwhispr
+  tccutil reset Microphone com.gizmolabs.freewhispr
+  tccutil reset Accessibility com.gizmolabs.freewhispr
+  tccutil reset ScreenCapture com.gizmolabs.freewhispr
 
 Full uninstall complete. Reboot if you removed permissions, then reinstall or run npm scripts on a clean tree.
 EOF

@@ -1,0 +1,134 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+env:
+  # FreeWhispr ships unsigned: never let electron-builder discover a signing identity.
+  CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+jobs:
+  windows:
+    name: Windows NSIS (unsigned)
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download whisper.cpp
+        run: npm run download:whisper-cpp
+
+      - name: Download llama-server
+        run: npm run download:llama-server
+
+      - name: Download whisper VAD model
+        run: npm run download:whisper-vad-model
+
+      - name: Build renderer
+        run: npm run build:renderer
+
+      - name: Package NSIS installer (unsigned)
+        run: npx electron-builder --win --publish never
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: freewhispr-windows
+          path: dist/*.exe
+          if-no-files-found: error
+
+  linux:
+    name: Linux AppImage + deb (unsigned)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download whisper.cpp
+        run: npm run download:whisper-cpp
+
+      - name: Download llama-server
+        run: npm run download:llama-server
+
+      - name: Download whisper VAD model
+        run: npm run download:whisper-vad-model
+
+      - name: Build renderer
+        run: npm run build:renderer
+
+      - name: Package AppImage and deb (unsigned)
+        run: npx electron-builder --linux AppImage deb --publish never
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: freewhispr-linux
+          path: |
+            dist/*.AppImage
+            dist/*.deb
+          if-no-files-found: error
+
+  macos:
+    name: macOS dmg (unsigned)
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download whisper.cpp
+        run: npm run download:whisper-cpp
+
+      - name: Download llama-server
+        run: npm run download:llama-server
+
+      - name: Download whisper VAD model
+        run: npm run download:whisper-vad-model
+
+      - name: Build renderer
+        run: npm run build:renderer
+
+      - name: Package dmg (unsigned)
+        run: npx electron-builder --mac dmg --publish never
+
+      - name: Upload macOS disk image
+        uses: actions/upload-artifact@v4
+        with:
+          name: freewhispr-macos
+          path: dist/*.dmg
+          if-no-files-found: error

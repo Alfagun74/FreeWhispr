@@ -43,7 +43,7 @@ const {
 const { EMBEDDING_VERSION } = require("../constants/speakerDetection.json");
 const { app } = require("electron");
 
-// Server-enforced trigger cap (openwhispr-api); enforced here so one oversized
+// Server-enforced trigger cap (freewhispr-api); enforced here so one oversized
 // trigger can't 400 the whole sync batch.
 const MAX_SNIPPET_TRIGGER_LENGTH = 100;
 // Skill changes are stamped to the millisecond: a pull compares them with the server's own.
@@ -1539,7 +1539,7 @@ class DatabaseManager {
         "CREATE INDEX IF NOT EXISTS idx_connector_actions_connector ON connector_actions(connector, created_at)"
       );
       // Destination labels name channels and people in someone's workspace,
-      // so a receipt belongs to the OpenWhispr account that made it. Tables
+      // so a receipt belongs to the FreeWhispr account that made it. Tables
       // created before the column existed gain it here.
       try {
         this.db.exec("ALTER TABLE connector_actions ADD COLUMN account_id TEXT");
@@ -3879,7 +3879,7 @@ class DatabaseManager {
       stmts.restore.run(source, word, existing.id);
       return true;
     }
-    if (source === "manual" && existing.source === "learned") {
+    if (source === "manual" && existing.source !== "manual") {
       stmts.promoteSource.run(word, existing.id);
     } else {
       stmts.updateWord.run(word, existing.id, word);
@@ -4077,7 +4077,8 @@ class DatabaseManager {
         typeof cloudEntry.client_dict_id === "string" && cloudEntry.client_dict_id
           ? cloudEntry.client_dict_id
           : randomUUID();
-      const incomingSource = cloudEntry.source === "learned" ? "learned" : "manual";
+      // FreeWhispr has no learned words: a pulled dictionary entry is manual.
+      const incomingSource = "manual";
       const updatedAt =
         typeof cloudEntry.updated_at === "string" && cloudEntry.updated_at
           ? cloudEntry.updated_at
@@ -4152,9 +4153,7 @@ class DatabaseManager {
             .run(...claim.params, existing.id);
           return this.db.prepare("SELECT * FROM custom_dictionary WHERE id = ?").get(existing.id);
         }
-        // Manual is sticky — a pull never demotes a local manual row to learned.
-        const mergedSource =
-          existing.source === "manual" || incomingSource === "manual" ? "manual" : "learned";
+        const mergedSource = "manual";
         // A local edit can follow the push ACK within the same SQLite second.
         // Its timestamp cannot safely order it against the server's echo.
         if (existing.sync_status === "pending") {

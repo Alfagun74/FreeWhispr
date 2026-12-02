@@ -1,0 +1,51 @@
+FreeWhispr
+==========
+
+FreeWhispr is a dictation-only desktop application released under the MIT License.
+
+Upstream attribution
+--------------------
+
+This software is a fork of OpenWhispr:
+
+- Project: OpenWhispr
+- Repository: https://github.com/OpenWhispr/openwhispr
+- License: MIT
+- Copyright: Copyright (c) 2024 OpenWhispr Team
+- Upstream version used as the base: 1.12.2
+- Base commit: 118d4598c8fa34742363ddc90469d41fddb10c4f
+
+The MIT license text and the upstream copyright notice are reproduced in the
+LICENSE file shipped with this repository. The upstream copyright notice must
+remain in place in redistributions of this software.
+
+Modifications
+-------------
+
+FreeWhispr is a modified version of the upstream project. The modifications
+remove the upstream account system, first-party cloud, billing, meetings, notes,
+chat/agent, skills, connectors, snippets and related surfaces, and keep a local
+dictation application built on whisper.cpp plus user-supplied API keys.
+
+Independence
+------------
+
+FreeWhispr is an independent fork. It is not affiliated with, endorsed by,
+sponsored by or supported by the OpenWhispr project or its maintainers. Use the
+FreeWhispr issue tracker for FreeWhispr problems; do not report them upstream.
+
+Third-party components
+----------------------
+
+The application bundles or depends on third-party open-source software (for
+example Electron, React, better-sqlite3, whisper.cpp and the models it runs).
+Those components keep their own licenses, which are included with this software
+or with the corresponding downloaded files. Downloaded speech models carry their
+own model licenses; review them before redistributing a bundle that contains a
+model.
+
+No warranty
+-----------
+
+The software is provided "as is", without warranty of any kind, as stated in the
+MIT License.

@@ -24,47 +24,49 @@
 }
 
 /* The assistant floats over any desktop, so in dark mode its surfaces (set
-   below) are a step deeper than the app's charcoal and neutral, with the brand
-   blue (the glass gradient's midpoint, as in light mode). Light mode keeps the
-   app's palette. The second selector reaches menus that portal out of the
-   window's tree (the chat switcher); the agent window is its own page. */
+   below) are a step deeper than the app's charcoal and warm neutral, with the
+   brand terracotta (the glass gradient's midpoint, as in light mode). Light
+   mode keeps the app's palette. The second selector reaches menus that portal
+   out of the window's tree (the chat switcher); the agent window is its own page. */
 .dark .agent-window,
 .dark:has(.agent-window) {
   --agent-glow-full: 1;
   --agent-glow-faint: 0.4;
-  --color-primary: #4577e9;
-  --color-ring: #4577e9;
-  --color-border: oklch(0.31 0 0);
+  --color-primary: #c4562a;
+  --color-primary-foreground: #ffffff;
+  --color-ring: #c4562a;
+  --color-border: oklch(0.31 0.012 55);
   /* Within the window's 8px margin: a larger shadow is cut off at its edge. */
   --shadow-modal: 0 2px 8px -2px oklch(0 0 0 / 0.4);
 }
 
 /* Opaque surfaces keep desktop text from showing through the assistant.
-   Set on the root as well so menus and toasts inherit the same palette. */
+   Set on the root as well so menus and toasts inherit the same palette —
+   the warm neutrals of src/index.css, made opaque. */
 :root:has(.agent-window),
 .agent-panel > * {
   --color-surface-0: rgb(255 255 255);
-  --color-surface-1: rgb(250 250 250);
+  --color-surface-1: rgb(251 248 244);
   --color-surface-2: rgb(255 255 255);
-  --color-surface-3: rgb(245 245 245);
-  --color-surface-raised: rgb(240 240 240);
-  --color-muted: rgb(245 245 245);
+  --color-surface-3: rgb(244 238 231);
+  --color-surface-raised: rgb(239 232 223);
+  --color-muted: rgb(246 241 234);
   --color-popover: rgb(255 255 255);
 }
 
 .dark:has(.agent-window),
 .dark .agent-panel > * {
-  --color-surface-0: oklch(0.17 0 0);
-  --color-surface-1: oklch(0.218 0 0);
-  --color-surface-2: oklch(0.269 0 0);
-  --color-surface-3: oklch(0.29 0 0);
-  --color-surface-raised: oklch(0.31 0 0);
-  --color-muted: oklch(0.269 0 0);
-  --color-popover: oklch(0.218 0 0);
+  --color-surface-0: oklch(0.17 0.01 55);
+  --color-surface-1: oklch(0.218 0.012 55);
+  --color-surface-2: oklch(0.269 0.013 55);
+  --color-surface-3: oklch(0.29 0.014 55);
+  --color-surface-raised: oklch(0.31 0.015 55);
+  --color-muted: oklch(0.269 0.013 55);
+  --color-popover: oklch(0.218 0.012 55);
 }
 
 :root:has(.agent-window) .toast-surface {
-  background: oklch(0.15 0.006 260);
+  background: oklch(0.15 0.01 55);
 }
 
 /* Step logos overlap in a row (AgentProgressRow): each is cut where the next
@@ -89,7 +91,7 @@
   transition: opacity 120ms ease-out;
 }
 
-/* The blue that rises from the bottom of the modal: full on an empty chat,
+/* The terracotta that rises from the bottom of the modal: full on an empty chat,
    faint while the assistant listens or works, gone at rest or while a card
    waits on the user (AgentModal's glow). A dot grid shows through the full one. */
 .agent-modal-glow {
@@ -144,7 +146,7 @@
   opacity: 1;
 }
 
-/* A connect card carries a faint wash of the brand blue behind its actions. */
+/* A connect card carries a faint wash of the brand terracotta behind its actions. */
 .agent-window [data-interaction-card][data-kind="connection"] {
   background-image: radial-gradient(
     55% 140% at 72% 100%,
@@ -154,7 +156,7 @@
 }
 
 /* A step that is running: the label in the foreground color, with the brand
-   blue sweeping across it (steady under reduced motion). */
+   amber sweeping across it (steady under reduced motion). */
 .agent-shimmer-text {
   background: linear-gradient(
       90deg,
@@ -178,8 +180,8 @@
   }
 }
 
-/* Expand while a card waits on the user (useAnswerNudge): a blue pulse, or a
-   steady blue for reduced motion. */
+/* Expand while a card waits on the user (useAnswerNudge): a terracotta pulse,
+   or a steady tint for reduced motion. */
 .agent-expand-cue {
   color: var(--color-primary);
   animation: agent-expand-cue 1.2s ease-in-out infinite;
