@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" fill="none" role="img" aria-label="FreeWhispr: press a hotkey, speak, the text appears">
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C4562A" />
+      <stop offset="0.62" stop-color="#A5451F" />
+      <stop offset="1" stop-color="#7A3014" />
+    </linearGradient>
+    <radialGradient id="heroGlow" cx="0.18" cy="0.1" r="0.85">
+      <stop offset="0" stop-color="#F0B27A" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#F0B27A" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#heroBg)" />
+  <rect width="1200" height="400" fill="url(#heroGlow)" />
+
+  <!-- The mark: amber sound wave on a terracotta tile -->
+  <g transform="translate(96 128)">
+    <rect width="144" height="144" rx="34" fill="#C4562A" />
+    <rect width="144" height="144" rx="34" fill="#000" fill-opacity="0.12" />
+    <g fill="#E9A23B">
+      <rect x="34" y="60" width="10" height="24" rx="5" />
+      <rect x="54" y="42" width="10" height="60" rx="5" />
+      <rect x="74" y="26" width="10" height="92" rx="5" />
+      <rect x="94" y="48" width="10" height="48" rx="5" />
+    </g>
+  </g>
+
+  <text x="272" y="186" fill="#FFFFFF" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="72" font-weight="700" letter-spacing="-1.5">FreeWhispr</text>
+  <text x="274" y="238" fill="#F8E3D2" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="28" font-weight="500">Press a hotkey. Speak. The text is already there.</text>
+
+  <g stroke="#F0B27A" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round">
+    <path d="M96 330v-10" />
+    <path d="M116 330v-22" />
+    <path d="M136 330v-34" />
+    <path d="M156 330v-16" />
+    <path d="M176 330v-26" />
+    <path d="M196 330v-8" />
+  </g>
+  <text x="1064" y="332" fill="#F8E3D2" fill-opacity="0.75" text-anchor="end" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="500">local, private, no account</text>
+</svg>

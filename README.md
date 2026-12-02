@@ -1,149 +1,151 @@
-# FreeWhispr
+<p align="center">
+  <img src="docs/readme-hero.svg" alt="FreeWhispr: press a hotkey, speak, the text is already there" width="100%">
+</p>
 
-Local-first desktop dictation. Press a hotkey, speak, and the transcript is pasted
-at your cursor.
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-C4562A"></a>
+  <img alt="Platforms: Windows, macOS, Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-E9A23B">
+  <img alt="No account required" src="https://img.shields.io/badge/account-none-2b1a0c">
+  <a href="https://github.com/Alfagun74/FreeWhispr/actions/workflows/quality.yml"><img alt="Quality workflow" src="https://github.com/Alfagun74/FreeWhispr/actions/workflows/quality.yml/badge.svg"></a>
+</p>
 
-FreeWhispr is an independent, reduced fork of
-[OpenWhispr](https://github.com/OpenWhispr/openwhispr) 1.12.2. It keeps the
-dictation path and throws away the account system, the vendor cloud, team features,
-meetings, notes, agents, skills and premium. There is no sign-in, no subscription
-and no telemetry.
+FreeWhispr is dictation that stays on your machine. Press a hotkey, speak, and the
+words land at your cursor. No account, no subscription, no vendor cloud, no
+meetings and no note app attached. Just your voice, a local model, and your own
+API key if you want one.
 
-**Status:** active rebuild from the 1.12.2 base. The scope below is the target; see
-[ARCHITECTURE.md](ARCHITECTURE.md) and the acceptance checklist in
-[docs/FREEWHISPR/verification.md](docs/FREEWHISPR/verification.md).
+It is an independent, reduced fork of
+[OpenWhispr](https://github.com/OpenWhispr/openwhispr) 1.12.2 that keeps the
+dictation pipeline and drops everything else.
 
-## How it works
+## Speak, paste, done
 
-1. Focus the app you want to type into.
-2. Press the dictation hotkey.
-3. Speak.
-4. Press the hotkey again (or release it, depending on the activation mode).
-5. FreeWhispr transcribes the audio and pastes the text at the cursor.
+1. Focus any text field, in any app.
+2. Press your dictation hotkey. <kbd>Control</kbd>+<kbd>Super</kbd> on Windows
+   and Linux, <kbd>Fn</kbd> on macOS, or whatever you pick.
+3. Say it.
+4. Press the hotkey again. The transcript is pasted where you were typing.
 
-History keeps the last transcripts locally. The dictionary holds your own words
-(names, jargon, product names) and is passed to the transcriber as prompt hints.
-Nothing is learned behind your back.
+That is the whole product. Everything else is small by design.
 
-## Privacy
+## What you get
 
-- **No account.** No sign-up, email, token, workspace or invite.
-- **No vendor cloud.** FreeWhispr does not call `openwhispr.com`,
-  `openwhispr.ai`, an auth server or a billing API. `node
-  scripts/check-no-cloud.js` is the CI guard.
-- **Local by default.** Speech-to-text runs on your machine with whisper.cpp plus
-  the bundled VAD model. Audio never leaves the device unless you explicitly
-  choose a provider.
-- **Your key, your provider.** If you want a hosted model, enter your own API key
-  for OpenAI, Groq, xAI, Mistral, Gemini, Corti, Tinfoil, Deepgram, AssemblyAI,
-  OpenRouter, Sarvam or ElevenLabs. The key is stored locally and is sent only to
-  that provider. There is no FreeWhispr proxy.
-- **Local data.** History, dictionary, settings and audio live on the device
-  (SQLite and the app's userData directory). Deleting history or audio deletes it.
+| | |
+|---|---|
+| **Local transcription** | whisper.cpp with the bundled VAD model. Audio stays on disk unless you choose a hosted provider. |
+| **Bring your own key** | OpenAI, Groq, xAI, Mistral, Gemini, Corti, Tinfoil, Deepgram, AssemblyAI, OpenRouter, Sarvam, ElevenLabs. Keys are stored locally and go only to that provider. |
+| **History you control** | Every dictation is kept locally in SQLite, with optional audio retention. Copy, retry, delete one or clear all. |
+| **Your own words** | A personal dictionary feeds names and jargon to the transcriber as prompt hints. Nothing is learned behind your back. |
+| **Small settings surface** | Model and provider, hotkey, behaviour, history and retention, appearance, privacy. Nothing else. |
+| **Two languages** | English and German UI. More later. |
 
-## Features
+## Privacy, plainly
 
-- Hotkey-driven dictation with hold-to-talk or toggle mode.
-- Local whisper.cpp transcription with the VAD model; no cloud fallback.
-- Optional BYO-key transcription providers.
-- History with searchable transcripts and per-entry audio (retention
-  configurable).
-- Personal dictionary (prompt hints only, no auto-learn).
-- Settings limited to what the app does: model and provider, hotkey, behaviour,
-  history and retention, appearance, privacy.
-- English and German UI.
-- Windows, macOS and Linux.
+- **No account.** No sign-up, no email, no token, no workspace invite.
+- **No vendor cloud.** FreeWhispr does not call a first-party API. The CI guard
+  [`scripts/check-no-cloud.js`](scripts/check-no-cloud.js) fails the build if the
+  old endpoints, app ids or auth URLs reappear.
+- **Local by default.** Speech recognition runs on your machine. The first
+  launch downloads the whisper.cpp binary and the model you pick.
+- **Your key travels one way.** A hosted provider sees the audio you send it, and
+  nothing else. There is no FreeWhispr proxy in between.
+- **Deleting means deleting.** History, dictionary and audio live in the app's
+  userData directory. Clear them there and they are gone.
 
 ## Install (unsigned builds)
 
 FreeWhispr ships **unsigned**. There is no code-signing certificate and no Apple
-notarization. The operating system will warn you; that is expected.
+notarization, so your OS will warn you. That is expected. Until the first tagged
+release, builds come from the
+[`Build` workflow](https://github.com/Alfagun74/FreeWhispr/actions/workflows/build.yml)
+artifacts.
 
 ### Windows
 
-Download `FreeWhispr-<version>-win-x64.exe` from the releases page and run it. If
-SmartScreen says *Windows protected your PC*, click **More info → Run anyway**.
-The installer is not Authenticode-signed. Compare the SHA-256 hash with the one
-published on the release page before running it.
+Run `FreeWhispr Setup <version>.exe`. If SmartScreen says *Windows protected your
+PC*, choose **More info**, then **Run anyway**. Compare the SHA-256 in the release
+notes before you run it.
 
 ### macOS
 
-Download `FreeWhispr-<version>-mac-<arch>.dmg`, open it and copy the app to
-`/Applications`. Gatekeeper will say *"FreeWhispr" cannot be opened because the
-developer cannot be verified*. Right-click the app → **Open** → **Open**, or run:
+Open the `.dmg`, drag FreeWhispr to `/Applications`, then right-click the app,
+choose **Open**, and confirm. Or clear the quarantine flag yourself:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/FreeWhispr.app
 ```
 
-The app is not notarized and `spctl` will reject it. Building from source is the
-only way to get a locally signed build.
+The app is not notarized, so `spctl` rejects it by default. Building from source
+is the only way to get a locally signed copy. Treat macOS as a preview.
 
 ### Linux
 
-Download the `.AppImage` or `.deb`. The AppImage may need `chmod +x` first:
+Use the `.AppImage` or the `.deb`:
 
 ```bash
 chmod +x FreeWhispr-<version>-linux-x86_64.AppImage
 ./FreeWhispr-<version>-linux-x86_64.AppImage
 ```
 
-Because builds are unsigned, auto-update is best-effort and may not work on macOS.
-Reinstall a newer release if the updater refuses.
+Pasting on Wayland works best with `wl-clipboard` and `ydotool` installed. The
+packages recommend them.
 
-## Development
+Because builds are unsigned, the updater is best effort and may refuse on macOS.
+Installing a newer build by hand always works.
 
-Requirements: Node.js 24 (`.nvmrc`) and npm. Native helpers for your platform are
-downloaded/compiled by the scripts below.
+## Build it yourself
+
+Requirements: Node.js 24 (see [`.nvmrc`](.nvmrc)), npm, and the platform's native
+toolchain for the key listener and paste helpers.
 
 ```bash
 npm ci
-npm run dev                 # Vite renderer + Electron main with dev tools
 npm run download:whisper-cpp
 npm run download:llama-server
 npm run download:whisper-vad-model
-npm run build:renderer      # build the renderer bundle
+npm run dev
 ```
 
-### Checks
+Checks, the same ones CI runs:
 
 ```bash
-npm run i18n:check          # only en + de are supported
 npm run typecheck
 npm run lint
 npm test
+npm run i18n:check
 node scripts/check-no-cloud.js
 npm run model-registry:verify
 ```
 
-Do not regenerate `package-lock.json` with a different Node major. The model
-catalog is vendored in [`model-registry/`](model-registry/); updates go through
-`npm run model-registry:sync` and are verified in CI.
-
-### Packaging
+Package an unsigned build:
 
 ```bash
-npx electron-builder --win --publish never
-npx electron-builder --linux AppImage deb --publish never
-npx electron-builder --mac dmg --publish never
+npm run build:renderer
+CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --win --publish never
+CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --linux AppImage deb --publish never
+CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac dmg --publish never
 ```
 
-Set `CSC_IDENTITY_AUTO_DISCOVERY=false` for unsigned builds. CI runs the same
-commands from [.github/workflows/build.yml](.github/workflows/build.yml).
+The model catalog is vendored in [`model-registry/`](model-registry/). It is not
+synced from upstream, and CI verifies it on every change.
 
-## Architecture
+## Where things live
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for the process layout, the dictation
-pipeline and where data lives. The rebuild decisions and IPC surface are in
-[docs/FREEWHISPR/](docs/FREEWHISPR/).
+- [ARCHITECTURE.md](ARCHITECTURE.md): processes, the dictation pipeline, data
+  locations and state stores.
+- [docs/FREEWHISPR/decisions.md](docs/FREEWHISPR/decisions.md): what was kept,
+  what was removed, and why.
+- [docs/FREEWHISPR/ipc.md](docs/FREEWHISPR/ipc.md): the remaining renderer bridge.
+- [docs/FREEWHISPR/verification.md](docs/FREEWHISPR/verification.md): acceptance
+  checks and the unsigned-build caveat.
 
 ## License and attribution
 
-FreeWhispr is released under the MIT License. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
 
-It is a fork of OpenWhispr (https://github.com/OpenWhispr/openwhispr), MIT licensed,
-based on version 1.12.2 (commit `118d4598c`). The upstream copyright notice is
-preserved. See [NOTICE](NOTICE) for the full attribution.
+FreeWhispr is a fork of OpenWhispr (https://github.com/OpenWhispr/openwhispr),
+also MIT, based on 1.12.2 (commit `118d4598c`). The upstream copyright notice
+stays in place. See [NOTICE](NOTICE).
 
-FreeWhispr is an independent fork and is not affiliated with, endorsed by or
-sponsored by the OpenWhispr project or its maintainers.
+FreeWhispr is independent and not affiliated with, endorsed by, or sponsored by
+the OpenWhispr project or its maintainers.
