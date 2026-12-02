@@ -154,7 +154,8 @@ SHA-256 F7F60A7687968EA8365A16DBC04EF31BF951B3E692B4C1CBB8F19983A6C1E5A3
 ```
 
 All three platforms are also built by the `Build` workflow on GitHub Actions
-(`workflow_dispatch`, unsigned, `--publish never`):
+(`workflow_dispatch`, unsigned, `--publish never`, native key-listener/paste
+helpers compiled per platform; run 46916435492 on commit `5d18e03` succeeded):
 
 ```
 Windows NSIS      -> freewhispr-windows artifact

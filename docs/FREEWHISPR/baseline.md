@@ -20,7 +20,7 @@ Final-state record for the pruned tree.
 | Package | `freewhispr` `1.0.0` |
 | Dependencies | 40 |
 | devDependencies | 24 |
-| Test files under `test/` | 223 `*.test.js` files |
+| Test files under `test/` | 218 `*.test.js` files |
 | Locale keys (`src/locales/en/translation.json`) | 1352 flat keys |
 | Locale keys (`src/locales/de/translation.json`) | 1352 flat keys |
 | UI languages | English, German |
@@ -48,10 +48,12 @@ npm run model-registry:verify
 | `npm run lint` | **Green** (exit 0); warnings only, no errors. |
 | `npm run i18n:check` | **Green** (exit 0): `[i18n] Locale keys and placeholders are consistent.` |
 | `node scripts/check-no-cloud.js` | **Green** (exit 0): `check-no-cloud: clean — 0 forbidden occurrences in 739 shipped files scanned.` |
-| `npm test` | **Green** (exit 0): 2096 tests, 1694 passed, 0 failed. |
+| `npm test` | **Green** (exit 0): 2016 tests, 1678 passed, 0 failed. |
 | `npm run build:renderer` | **Green** (exit 0); only the usual >500 kB chunk-size warnings. |
 | `npm run model-registry:verify` | **Green** (exit 0): catalog valid, every app reader accepts it. |
 | `npx electron-builder --win nsis` (unsigned) | **Green**: `dist/FreeWhispr Setup 1.0.0.exe`. |
+| GitHub Actions `Quality` | **Green**: typecheck, lint, tests, i18n, no-cloud guard, registry verify. |
+| GitHub Actions `Build` | **Green** (all three jobs): Windows NSIS, Linux AppImage+deb, macOS dmg, all unsigned, native key-listener/paste helpers compiled first. |
 
 ## Build artifacts
 
