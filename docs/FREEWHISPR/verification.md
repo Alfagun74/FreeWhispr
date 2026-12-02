@@ -134,9 +134,24 @@ These cannot be proven by grepping files. Run them on a clean Windows profile fi
 | Dictation in Notepad | GUI only | Pending |
 | Clipboard/paste fallback | GUI only | Pending |
 | Runtime network cleanliness | netlog | Pending |
-| Unsigned SmartScreen/Gatekeeper | artifact + OS | Pending |
-| Windows build | local/CI | Pending artifact |
+| Unsigned SmartScreen/Gatekeeper | artifact + OS | Pending (artifact is `NotSigned`) |
+| Windows build | local/CI | **Pass** |
 | Linux + macOS builds | CI only | Pending CI |
+
+Windows artifact built on this machine:
+
+```
+dist/FreeWhispr Setup 1.0.0.exe   (NSIS, unsigned, 140.1 MB)
+SHA-256 1D9435DF112C0680488D644DBB5AC322A9E74AD9622E2583968248A1EFC505DF
+Authenticode: NotSigned
+```
+
+The GUI checks (wizard, three views, Notepad dictation, SmartScreen prompt) could
+not run on this machine: it is a non-interactive Windows session, and the packaged
+app starts Electron and exits immediately without an interactive desktop. Run them
+on a normal Windows desktop before calling the release done. The same applies to the
+runtime network check; the static `check-no-cloud` guard is green.
+
 
 ## D. Unsigned build caveat (must be in release notes)
 
