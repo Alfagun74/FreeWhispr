@@ -29,7 +29,16 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        # No install scripts: the postinstall step rebuilds better-sqlite3 for
+        # Electron's ABI, but the test suite runs under plain Node. Rebuild the
+        # one native module the tests load for Node instead.
+        run: npm ci --ignore-scripts
+
+      - name: Apply patches
+        run: npx patch-package --error-on-fail
+
+      - name: Build test-time native modules
+        run: npm rebuild better-sqlite3
 
       - name: Check translations (en, de)
         run: npm run i18n:check
