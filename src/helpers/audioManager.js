@@ -572,51 +572,51 @@ const STREAMING_FINAL_CEILING_MS = 2000;
 // fails closed on an options object that lost the tag (#1624).
 const makeDictationRealtimeProvider = (id) => ({
   awaitsFinalTranscript: true,
-  warmup: (opts) => window.electronAPI.dictationRealtimeWarmup({ ...opts, provider: id }),
-  start: (opts) => window.electronAPI.dictationRealtimeStart({ ...opts, provider: id }),
-  send: (buf) => window.electronAPI.dictationRealtimeSend(buf),
-  stop: () => window.electronAPI.dictationRealtimeStop(),
-  onPartial: (cb) => window.electronAPI.onDictationRealtimePartial(cb),
-  onFinal: (cb) => window.electronAPI.onDictationRealtimeFinal(cb),
-  onError: (cb) => window.electronAPI.onDictationRealtimeError(cb),
-  onSessionEnd: (cb) => window.electronAPI.onDictationRealtimeSessionEnd(cb),
+  warmup: (opts) => window.electronAPI?.dictationRealtimeWarmup?.({ ...opts, provider: id }),
+  start: (opts) => window.electronAPI?.dictationRealtimeStart?.({ ...opts, provider: id }),
+  send: (buf) => window.electronAPI?.dictationRealtimeSend?.(buf),
+  stop: () => window.electronAPI?.dictationRealtimeStop?.(),
+  onPartial: (cb) => window.electronAPI?.onDictationRealtimePartial?.(cb),
+  onFinal: (cb) => window.electronAPI?.onDictationRealtimeFinal?.(cb),
+  onError: (cb) => window.electronAPI?.onDictationRealtimeError?.(cb),
+  onSessionEnd: (cb) => window.electronAPI?.onDictationRealtimeSessionEnd?.(cb),
 });
 
 const STREAMING_PROVIDERS = {
   deepgram: {
-    warmup: (opts) => window.electronAPI.deepgramStreamingWarmup(opts),
-    start: (opts) => window.electronAPI.deepgramStreamingStart(opts),
-    send: (buf) => window.electronAPI.deepgramStreamingSend(buf),
-    finalize: () => window.electronAPI.deepgramStreamingFinalize(),
-    stop: () => window.electronAPI.deepgramStreamingStop(),
-    status: () => window.electronAPI.deepgramStreamingStatus(),
-    onPartial: (cb) => window.electronAPI.onDeepgramPartialTranscript(cb),
-    onFinal: (cb) => window.electronAPI.onDeepgramFinalTranscript(cb),
-    onError: (cb) => window.electronAPI.onDeepgramError(cb),
-    onSessionEnd: (cb) => window.electronAPI.onDeepgramSessionEnd(cb),
+    warmup: (opts) => window.electronAPI?.deepgramStreamingWarmup?.(opts),
+    start: (opts) => window.electronAPI?.deepgramStreamingStart?.(opts),
+    send: (buf) => window.electronAPI?.deepgramStreamingSend?.(buf),
+    finalize: () => window.electronAPI?.deepgramStreamingFinalize?.(),
+    stop: () => window.electronAPI?.deepgramStreamingStop?.(),
+    status: () => window.electronAPI?.deepgramStreamingStatus?.(),
+    onPartial: (cb) => window.electronAPI?.onDeepgramPartialTranscript?.(cb),
+    onFinal: (cb) => window.electronAPI?.onDeepgramFinalTranscript?.(cb),
+    onError: (cb) => window.electronAPI?.onDeepgramError?.(cb),
+    onSessionEnd: (cb) => window.electronAPI?.onDeepgramSessionEnd?.(cb),
   },
   assemblyai: {
-    warmup: (opts) => window.electronAPI.assemblyAiStreamingWarmup(opts),
-    start: (opts) => window.electronAPI.assemblyAiStreamingStart(opts),
-    send: (buf) => window.electronAPI.assemblyAiStreamingSend(buf),
-    finalize: () => window.electronAPI.assemblyAiStreamingForceEndpoint(),
-    stop: () => window.electronAPI.assemblyAiStreamingStop(),
-    status: () => window.electronAPI.assemblyAiStreamingStatus(),
-    onPartial: (cb) => window.electronAPI.onAssemblyAiPartialTranscript(cb),
-    onFinal: (cb) => window.electronAPI.onAssemblyAiFinalTranscript(cb),
-    onError: (cb) => window.electronAPI.onAssemblyAiError(cb),
-    onSessionEnd: (cb) => window.electronAPI.onAssemblyAiSessionEnd(cb),
+    warmup: (opts) => window.electronAPI?.assemblyAiStreamingWarmup?.(opts),
+    start: (opts) => window.electronAPI?.assemblyAiStreamingStart?.(opts),
+    send: (buf) => window.electronAPI?.assemblyAiStreamingSend?.(buf),
+    finalize: () => window.electronAPI?.assemblyAiStreamingForceEndpoint?.(),
+    stop: () => window.electronAPI?.assemblyAiStreamingStop?.(),
+    status: () => window.electronAPI?.assemblyAiStreamingStatus?.(),
+    onPartial: (cb) => window.electronAPI?.onAssemblyAiPartialTranscript?.(cb),
+    onFinal: (cb) => window.electronAPI?.onAssemblyAiFinalTranscript?.(cb),
+    onError: (cb) => window.electronAPI?.onAssemblyAiError?.(cb),
+    onSessionEnd: (cb) => window.electronAPI?.onAssemblyAiSessionEnd?.(cb),
   },
   "openai-realtime": makeDictationRealtimeProvider("openai-realtime"),
   sarvam: {
     ...makeDictationRealtimeProvider("sarvam"),
     finalizeAcknowledged: true,
-    finalize: () => window.electronAPI.dictationRealtimeFinalize(),
+    finalize: () => window.electronAPI?.dictationRealtimeFinalize?.(),
   },
   orukeet: {
     ...makeDictationRealtimeProvider("orukeet"),
     finalizeAcknowledged: true,
-    finalize: () => window.electronAPI.dictationRealtimeFinalize(),
+    finalize: () => window.electronAPI?.dictationRealtimeFinalize?.(),
   },
   gemini: {
     // The final transcript lands ~500ms after audioStreamEnd (which finalize
@@ -628,28 +628,28 @@ const STREAMING_PROVIDERS = {
     // Its stop result supersedes the streamed finals: it also carries a last
     // turn the server never finalized.
     preferStopTranscript: true,
-    warmup: (opts) => window.electronAPI.geminiStreamingWarmup(opts),
-    start: (opts) => window.electronAPI.geminiStreamingStart(opts),
-    send: (buf) => window.electronAPI.geminiStreamingSend(buf),
-    finalize: () => window.electronAPI.geminiStreamingFinalize(),
-    stop: () => window.electronAPI.geminiStreamingStop(),
-    status: () => window.electronAPI.geminiStreamingStatus(),
-    onPartial: (cb) => window.electronAPI.onGeminiPartialTranscript(cb),
-    onFinal: (cb) => window.electronAPI.onGeminiFinalTranscript(cb),
-    onError: (cb) => window.electronAPI.onGeminiError(cb),
-    onSessionEnd: (cb) => window.electronAPI.onGeminiSessionEnd(cb),
+    warmup: (opts) => window.electronAPI?.geminiStreamingWarmup?.(opts),
+    start: (opts) => window.electronAPI?.geminiStreamingStart?.(opts),
+    send: (buf) => window.electronAPI?.geminiStreamingSend?.(buf),
+    finalize: () => window.electronAPI?.geminiStreamingFinalize?.(),
+    stop: () => window.electronAPI?.geminiStreamingStop?.(),
+    status: () => window.electronAPI?.geminiStreamingStatus?.(),
+    onPartial: (cb) => window.electronAPI?.onGeminiPartialTranscript?.(cb),
+    onFinal: (cb) => window.electronAPI?.onGeminiFinalTranscript?.(cb),
+    onError: (cb) => window.electronAPI?.onGeminiError?.(cb),
+    onSessionEnd: (cb) => window.electronAPI?.onGeminiSessionEnd?.(cb),
   },
   corti: {
-    warmup: (opts) => window.electronAPI.cortiStreamingWarmup(opts),
-    start: (opts) => window.electronAPI.cortiStreamingStart(opts),
-    send: (buf) => window.electronAPI.cortiStreamingSend(buf),
-    finalize: () => window.electronAPI.cortiStreamingFinalize(),
-    stop: () => window.electronAPI.cortiStreamingStop(),
-    status: () => window.electronAPI.cortiStreamingStatus(),
-    onPartial: (cb) => window.electronAPI.onCortiPartialTranscript(cb),
-    onFinal: (cb) => window.electronAPI.onCortiFinalTranscript(cb),
-    onError: (cb) => window.electronAPI.onCortiError(cb),
-    onSessionEnd: (cb) => window.electronAPI.onCortiSessionEnd(cb),
+    warmup: (opts) => window.electronAPI?.cortiStreamingWarmup?.(opts),
+    start: (opts) => window.electronAPI?.cortiStreamingStart?.(opts),
+    send: (buf) => window.electronAPI?.cortiStreamingSend?.(buf),
+    finalize: () => window.electronAPI?.cortiStreamingFinalize?.(),
+    stop: () => window.electronAPI?.cortiStreamingStop?.(),
+    status: () => window.electronAPI?.cortiStreamingStatus?.(),
+    onPartial: (cb) => window.electronAPI?.onCortiPartialTranscript?.(cb),
+    onFinal: (cb) => window.electronAPI?.onCortiFinalTranscript?.(cb),
+    onError: (cb) => window.electronAPI?.onCortiError?.(cb),
+    onSessionEnd: (cb) => window.electronAPI?.onCortiSessionEnd?.(cb),
   },
   "tinfoil-realtime": makeDictationRealtimeProvider("tinfoil-realtime"),
 };
@@ -1445,9 +1445,9 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
     if (name === "sarvam" && captureId) {
       return {
         ...provider,
-        send: (buffer) => window.electronAPI.dictationRealtimeSend(buffer, captureId),
-        finalize: () => window.electronAPI.dictationRealtimeFinalize(captureId),
-        stop: () => window.electronAPI.dictationRealtimeStop(captureId),
+        send: (buffer) => window.electronAPI?.dictationRealtimeSend?.(buffer, captureId),
+        finalize: () => window.electronAPI?.dictationRealtimeFinalize?.(captureId),
+        stop: () => window.electronAPI?.dictationRealtimeStop?.(captureId),
       };
     }
     return provider;
@@ -2943,7 +2943,7 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
         );
 
         const transcriptionStart = performance.now();
-        result = await window.electronAPI.transcribeLocalParakeet(arrayBuffer, {
+        result = await window.electronAPI?.transcribeLocalParakeet?.(arrayBuffer, {
           model,
           language: getBaseLanguageCode(this.getEffectiveSttLanguage(getSettings())),
         });
@@ -3203,7 +3203,7 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
       // to avoid stale keys in process.env after auth mode transitions
       apiKey = s.openaiApiKey;
       if (!isValidApiKey(apiKey, "openai")) {
-        apiKey = await window.electronAPI.getOpenAIKey();
+        apiKey = await window.electronAPI?.getOpenAIKey?.();
       }
       if (!isValidApiKey(apiKey, "openai")) {
         const err = new Error(
@@ -3606,7 +3606,7 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
         );
         const customPrompt = this.getCustomPrompt();
         const reasonResult = await withSessionRefresh(async () => {
-          const res = await window.electronAPI.cloudReason(currentText, {
+          const res = await window.electronAPI?.cloudReason?.(currentText, {
             agentName,
             promptMode: "cleanup",
             purpose: "cleanup",
@@ -4160,7 +4160,7 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
     // Use withSessionRefresh to handle AUTH_EXPIRED automatically
     const transcriptionStart = performance.now();
     const result = await withSessionRefresh(async () => {
-      const res = await window.electronAPI.cloudTranscribe(arrayBuffer, opts);
+      const res = await window.electronAPI?.cloudTranscribe?.(arrayBuffer, opts);
       if (!res.success) {
         const err = new Error(res.error || "Cloud transcription failed");
         err.code = res.code;
@@ -4220,7 +4220,7 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
           const customPrompt = this.getCustomPrompt();
           const context = this.getEffectiveCleanupLanguageContext(settings);
           const reasonResult = await withSessionRefresh(async () => {
-            const res = await window.electronAPI.cloudReason(processedText, {
+            const res = await window.electronAPI?.cloudReason?.(processedText, {
               agentName,
               promptMode: "cleanup",
               purpose: "cleanup",
@@ -5165,7 +5165,7 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
     const occurredAt = analyticsOccurredAt ? new Date(analyticsOccurredAt) : new Date();
     const metadata = this.lastAudioMetadata || {};
     try {
-      await window.electronAPI.recordAnalyticsEvent({
+      await window.electronAPI?.recordAnalyticsEvent?.({
         eventId,
         wordCount: countSpokenWords(rawText || text),
         occurredAt: occurredAt.toISOString(),
@@ -5403,6 +5403,13 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
   }
 
   shouldUseStreaming(isSignedInOverride) {
+    // FreeWhispr ships batch transcription only: the realtime clients and their
+    // IPC channels were removed. Everything below (streaming setup, cloud
+    // sockets) is unreachable and must never run.
+    void isSignedInOverride;
+    return false;
+
+    // eslint-disable-next-line no-unreachable
     const s = getSettings();
     if (s.useLocalWhisper) return false;
 
@@ -7001,7 +7008,7 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
           const reasonResult = combinedCleanup
             ? { success: true, text: orukeetFinal.cleanupText, model: orukeetCleanup?.model }
             : await withSessionRefresh(async () => {
-                const res = await window.electronAPI.cloudReason(finalText, {
+                const res = await window.electronAPI?.cloudReason?.(finalText, {
                   agentName,
                   promptMode: "cleanup",
                   purpose: "cleanup",
@@ -7301,7 +7308,7 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
         (async () => {
           try {
             await withSessionRefresh(async () => {
-              const res = await window.electronAPI.cloudStreamingUsage(
+              const res = await window.electronAPI?.cloudStreamingUsage?.(
                 combinedCleanup ? rawStreamingText : finalText,
                 durationSeconds ?? 0,
                 {

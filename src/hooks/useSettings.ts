@@ -169,7 +169,7 @@ function useSettingsInternal() {
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.electronAPI?.onSnippetsUpdated) return;
-    const unsubscribe = window.electronAPI.onSnippetsUpdated((snippets: Snippet[]) => {
+    const unsubscribe = window.electronAPI?.onSnippetsUpdated?.((snippets: Snippet[]) => {
       if (Array.isArray(snippets)) {
         applySnippetsFromExternal(snippets);
       }

@@ -102,6 +102,12 @@ function isUnsupportedFnCombination(hotkey) {
   return /^Fn\+/i.test(hotkey || "");
 }
 
+// Electron's globalShortcut can't register bare F13-F24 on Windows and
+// Linux (the Windows reservation table covers them, and some builds refuse
+// them outright). The native low-level listener sees them, so they take the
+// native tap/push path instead of reporting a false "in use" failure.
+const EXTENDED_FUNCTION_KEY = /^F(1[3-9]|2[0-4])$/;
+
 // Suggested alternative hotkeys when registration fails
 const SUGGESTED_HOTKEYS = {
   single: ["F8", "F9", "F10", "Pause", "ScrollLock"],
@@ -540,7 +546,12 @@ class HotkeyManager extends EventEmitter {
       for (const hotkey of slot.hotkeys ?? []) {
         if (!hotkey || isGlobeLikeHotkey(hotkey) || isMouseButtonHotkey(hotkey)) continue;
         const pushToTalk = slotName === "dictation" && activationMode === "push";
-        if (pushToTalk || isModifierOnlyHotkey(hotkey) || isRightSideModifier(hotkey)) {
+        if (
+          pushToTalk ||
+          isModifierOnlyHotkey(hotkey) ||
+          isRightSideModifier(hotkey) ||
+          EXTENDED_FUNCTION_KEY.test(hotkey)
+        ) {
           keys.push(hotkey);
         }
       }
@@ -811,6 +822,20 @@ class HotkeyManager extends EventEmitter {
         if (unavailable) return unavailable;
         debugLogger.log(
           `[HotkeyManager] Right-side modifier "${hotkey}" set - using native listener`
+        );
+        return { success: true, hotkey, accelerator: null };
+      }
+
+      // Bare F13-F24 never registers through globalShortcut on Windows/Linux,
+      // so watch them with the native listener even in tap mode.
+      if (
+        EXTENDED_FUNCTION_KEY.test(hotkey) &&
+        (process.platform === "win32" || process.platform === "linux")
+      ) {
+        const unavailable = this._nativeListenerUnavailable(hotkey);
+        if (unavailable) return unavailable;
+        debugLogger.log(
+          `[HotkeyManager] Extended function key "${hotkey}" set - using native listener`
         );
         return { success: true, hotkey, accelerator: null };
       }

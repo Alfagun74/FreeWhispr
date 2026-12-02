@@ -782,6 +782,151 @@ function abortDisallowedRequests(handlers, snapshot, remoteStopped = false) {
   }
 }
 
+
+// --- Removed features: inert stubs -------------------------------------------------
+// Meetings, notes, diarization, streaming STT and the enterprise/cloud stack are
+// gone from FreeWhispr. Registration code from those features still lives in this
+// file; these stand-ins keep it from crashing startup. No IPC channel exposes any
+// of it, and nothing here should become reachable again.
+function ALLOWED_MEETING_PROVIDERS() {
+  return undefined;
+}
+function DeepgramStreaming() {
+  return undefined;
+}
+function GeminiLiveStreaming() {
+  return undefined;
+}
+function MANAGED_STREAM_OPTIONS() {
+  return undefined;
+}
+function MeetingEchoLeakDetector() {
+  return undefined;
+}
+function OpenAIRealtimeStreaming() {
+  return undefined;
+}
+function OrukeetStreaming() {
+  return undefined;
+}
+function SarvamRealtimeStreaming() {
+  return undefined;
+}
+function TINFOIL_REALTIME_MODEL() {
+  return undefined;
+}
+function autoDisplayCount() {
+  return undefined;
+}
+function buildMeetingConnectionKey() {
+  return undefined;
+}
+function captureStartFromDelivery() {
+  return undefined;
+}
+function connectManagedOrukeet() {
+  return undefined;
+}
+function createMeetingCaptureClock() {
+  return undefined;
+}
+function createMeetingSystemAudioHandover() {
+  return undefined;
+}
+function createMeetingSystemAudioWatchdog() {
+  return undefined;
+}
+function createMeetingTranscriptionLifecycle() {
+  return undefined;
+}
+function createNoteFilesSync() {
+  return undefined;
+}
+function createServerTokenPoster() {
+  return undefined;
+}
+function createTinfoilRealtimeSocket() {
+  return undefined;
+}
+function deriveDetectorPreferences() {
+  return undefined;
+}
+function describeLocalChunk() {
+  return undefined;
+}
+function fetchRealtimeTokenForProvider() {
+  return undefined;
+}
+function fragmentFilterLanguages() {
+  return undefined;
+}
+function getMeetingStreamingClient() {
+  return undefined;
+}
+function isDuplicateMicSegment() {
+  return undefined;
+}
+function isRiskyMicDuplicateProfile() {
+  return undefined;
+}
+function isSignInRefusal() {
+  return undefined;
+}
+function isWrongScriptFragment() {
+  return undefined;
+}
+function liveSpeakerIdentifier() {
+  return undefined;
+}
+function localBufferEntry() {
+  return undefined;
+}
+function normalizeStoredSpeakerCount() {
+  return undefined;
+}
+function partitionOverlappingPendingMicFinals() {
+  return undefined;
+}
+function partitionPendingMicFinals() {
+  return undefined;
+}
+function pickIdentificationForPoint() {
+  return undefined;
+}
+function pickSpeakerForRange() {
+  return undefined;
+}
+function pruneIdentifications() {
+  return undefined;
+}
+function rangeOverlapMs() {
+  return undefined;
+}
+function rangedLabelChanges() {
+  return undefined;
+}
+function resolveDiarizationInput() {
+  return undefined;
+}
+function resolveGeminiLiveModel() {
+  return undefined;
+}
+function resolveLiveSpeakerLimit() {
+  return undefined;
+}
+function retroactiveMayMoveRangedRow() {
+  return undefined;
+}
+function selectRacingMicEntryIndices() {
+  return undefined;
+}
+function supportsLiveSpeakerIdentification() {
+  return undefined;
+}
+function takesRowFromOtherSpeaker() {
+  return undefined;
+}
+
 class IPCHandlers {
   constructor(managers) {
     this.environmentManager = managers.environmentManager;
@@ -854,7 +999,6 @@ class IPCHandlers {
     this._retentionSettings = { ...DEFAULT_RETENTION_SETTINGS }; // Synced from renderer
     this._retentionSettingsSynced = false;
     this._granolaImportPending = null;
-    this._analyticsHistoryBackfillPromise = null;
     this.speakerDiarizationEnabled = true;
     // Default for the saved process-detection toggle. The engine keeps both detectors
     // off until the renderer syncs (see meetingDetectionPreferencePolicy.js).
@@ -1222,77 +1366,6 @@ class IPCHandlers {
     if (!this._canReconstructAnalyticsHistory()) return false;
     if (this._retentionSettings.localHistoryPolicyResolved === true) return true;
     return !this._hasActiveAccountScope();
-  }
-
-  // Reconciliation is best-effort. Analytics reads await it so later-eligible
-  // history shows up before the numbers are read, which means a failure here
-  // must never fail the read itself: a broken scan would otherwise blank an
-  // Insights summary that SQLite could have answered perfectly well.
-  async _ensureAnalyticsHistoryBackfilled() {
-    if (!this._mayStartAnalyticsHistoryReconstruction()) return { inserted: 0, scanned: 0 };
-    if (this._analyticsHistoryBackfillPromise) return this._analyticsHistoryBackfillPromise;
-    // The failure is absorbed inside this promise rather than around the
-    // creator's await, because callers that join an in-flight pass are handed
-    // this promise directly and would otherwise receive the raw rejection --
-    // which is every analytics read that arrives while the startup pass is
-    // still scanning.
-    const backfillPromise = (async () => {
-      let inserted = 0;
-      let scanned = 0;
-      let skipped = 0;
-      let stoppedEarly = false;
-      const state = this.databaseManager.getAnalyticsHistoryBackfillState(
-        ANALYTICS_HISTORY_BACKFILL_VERSION
-      );
-      if (state.scannedThroughId >= state.targetId) return { inserted, scanned };
-      while (true) {
-        // The database reads its persisted cursor again for every batch. An
-        // older row made eligible while this pass yields can move that cursor
-        // backward without being overwritten by stale in-memory progress.
-        const batch = this.databaseManager.backfillAnalyticsHistoryBatch({
-          throughId: state.targetId,
-          checkpointVersion: ANALYTICS_HISTORY_BACKFILL_VERSION,
-        });
-        inserted += batch.inserted;
-        scanned += batch.scanned;
-        skipped += batch.skipped;
-        if (batch.complete) break;
-        await new Promise((resolve) => setImmediate(resolve));
-        // The switch can be turned off while this pass yields -- by the user, or
-        // by a managed policy that resolved after the renderer's first sync sent
-        // the personal default. Re-reading it here stops the scan at the next
-        // batch boundary instead of mining the rest of a history the user has
-        // just opted out of.
-        if (!this._canReconstructAnalyticsHistory()) {
-          stoppedEarly = true;
-          break;
-        }
-      }
-      if (inserted > 0) broadcastToWindows("analytics-changed");
-      if (scanned > 0) {
-        debugLogger.info(
-          stoppedEarly
-            ? "Analytics history backfill stopped: local history was turned off mid-scan"
-            : "Analytics history backfill complete",
-          { inserted, skipped, scanned },
-          "analytics"
-        );
-      }
-      return { inserted, scanned };
-    })().catch((error) => {
-      debugLogger.error("Analytics history backfill failed", { error: error.message }, "analytics");
-      return { inserted: 0, scanned: 0 };
-    });
-    this._analyticsHistoryBackfillPromise = backfillPromise;
-    // Cleared after the assignment above, never inside the pass: a scan that
-    // finishes without ever awaiting would otherwise strand its own resolved
-    // promise here and every later read would join a pass that already ended.
-    void backfillPromise.then(() => {
-      if (this._analyticsHistoryBackfillPromise === backfillPromise) {
-        this._analyticsHistoryBackfillPromise = null;
-      }
-    });
-    return backfillPromise;
   }
 
   // The dictation slot reports its own changes from the renderer. Slots
@@ -2834,7 +2907,6 @@ class IPCHandlers {
           // First point at which the local-history switch is known to be real.
           // After the sweep, so expired transcripts are gone before they can be
           // reconstructed into counters the sweep would only have to purge.
-          void this._ensureAnalyticsHistoryBackfilled();
         },
       })
     );
@@ -3310,6 +3382,7 @@ class IPCHandlers {
           clipboardCopied: true,
         };
       }
+      const pasted = pasteResult?.pasted !== false;
       // ClipboardManager returns `restoreComplete` so main-process callers can
       // serialize subsequent clipboard work behind its delayed restore. A
       // Promise cannot cross Electron's IPC boundary, though, and renderer
@@ -5392,13 +5465,6 @@ class IPCHandlers {
     });
 
 
-    // Snapshot the launch-time TCC status so a mid-session grant (which macOS
-    // only honors after a relaunch) is detectable even if the renderer never
-    // checked before the user granted.
-    screenContextCapture.getAccessStatus();
-
-
-
     // Preserve the renderer setting while app-wide content protection is
     // temporarily disabled for screen recording.
 
@@ -5680,48 +5746,6 @@ class IPCHandlers {
       }
       return result;
     };
-    try {
-      const ActivationDatabase = require("better-sqlite3");
-      const activationDb = new ActivationDatabase(
-        path.join(app.getPath("userData"), "meta-activation.db")
-      );
-      activationDb.pragma("foreign_keys = ON");
-      this.metaActivation = new MetaActivation({
-        db: activationDb,
-        getScope: () =>
-          accountScopeBinding.resolveActiveAccountScope({
-            ...tokenStore.getState(),
-            binding: accountScopeBinding.read(),
-          }),
-        request: handleBackgroundCloudApiRequest,
-        logger: debugLogger,
-      });
-      this.metaActivation.start();
-      // A machine that slept through the hourly re-sync takes server time
-      // again on wake, before its next batch.
-      powerMonitor.on("resume", () => void this.metaActivation?.resync());
-    } catch {
-      // Marketing bookkeeping must never prevent ordinary dictation/startup.
-      debugLogger.warn("Activation storage unavailable");
-    }
-    // Dashboard funnel milestones (app sign-in, onboarding completion). Like
-    // activation, it must never stand in the way of dictation or startup.
-    try {
-      this.productEvents = new ProductEvents({
-        store: createProductEventsStore(productEventsFile()),
-        getScope: () =>
-          accountScopeBinding.resolveActiveAccountScope({
-            ...tokenStore.getState(),
-            binding: accountScopeBinding.read(),
-          }),
-        request: handleBackgroundCloudApiRequest,
-        getAppVersion: () => app.getVersion(),
-        logger: debugLogger,
-      });
-      void this.productEvents.flush();
-    } catch {
-      debugLogger.warn("Product events storage unavailable");
-    }
     const workspacePolicyManager = createWorkspacePolicyManager({
       cachePath: path.join(app.getPath("userData"), "workspace-policy.json"),
       getApiUrl,
@@ -6765,7 +6789,6 @@ class IPCHandlers {
             if (!transcription) return;
             broadcastToWindows("transcription-updated", transcription);
             // A row that just reached "completed" is newly eligible.
-            void this._ensureAnalyticsHistoryBackfilled();
           });
         }
         // A partial result (local truncation, lost cloud chunks) still replaces the

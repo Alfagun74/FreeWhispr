@@ -4486,11 +4486,11 @@ export async function initializeSettings(): Promise<void> {
     try {
       if (window.electronAPI.getSnippets) {
         const currentSnippets = useSettingsStore.getState().snippets;
-        const dbSnippets = await window.electronAPI.getSnippets();
+        const dbSnippets = await window.electronAPI?.getSnippets?.();
         if (dbSnippets.length === 0 && currentSnippets.length > 0) {
           // As with the dictionary: only into a database that has never held any.
           await window.electronAPI.seedSnippets?.(currentSnippets);
-          const normalizedSnippets = await window.electronAPI.getSnippets();
+          const normalizedSnippets = await window.electronAPI?.getSnippets?.();
           if (isBrowser) localStorage.setItem("snippets", JSON.stringify(normalizedSnippets));
           useSettingsStore.setState({ snippets: normalizedSnippets });
         } else if (dbSnippets.length > 0) {

@@ -7,6 +7,29 @@ All notable changes to FreeWhispr are documented here. The format follows
 FreeWhispr starts its own history at 1.0.0. Upstream OpenWhispr history is not
 carried forward; the fork point is documented in [NOTICE](NOTICE).
 
+## [1.0.1] - 2026-12-02
+
+Fixes for the first release.
+
+### Fixed
+
+- Start-up crash on a fresh install ("screenContextCapture is not defined") that
+  stopped the app before the window could open.
+- Pasting could throw on every dictation: removing auto-learn deleted the paste
+  outcome binding the handler still returned.
+- History and Dictionary showed raw translation keys (`sidebar.history`,
+  `dictionary.*`) after the locale prune.
+- Bare F13-F24 hotkeys (for example F16) now use the native key listener on
+  Windows and Linux instead of failing as "already in use".
+- Windows builds ship the key-listener and fast-paste helpers again. The 1.0.0 tag
+  was built before the CI job compiled them.
+- The transcription picker only offers models that have a working route:
+  Deepgram is gone with the realtime transport, and AssemblyAI keeps its batch
+  Dictation model only.
+- Dictation always uses the batch transcription route; the removed realtime
+  transports are no longer called.
+- Startup no longer constructs the removed activation and product-event trackers.
+
 ## [1.0.0] - 2026-12-02
 
 First FreeWhispr release, forked from OpenWhispr 1.12.2 (commit `118d4598c`).

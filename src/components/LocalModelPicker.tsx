@@ -88,7 +88,7 @@ export default function LocalModelPicker({
           );
         }
       } else if (modelType === "parakeet") {
-        const result = await window.electronAPI?.listParakeetModels();
+        const result = await window.electronAPI?.listParakeetModels?.();
         if (result?.success) {
           downloaded = new Set(
             result.models

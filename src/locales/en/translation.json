@@ -1508,7 +1508,8 @@
       "lastSynced": "Last synced {{time}}",
       "minutesAgo": "{{count}}m ago",
       "saveDiscarded": "Save discarded dictations",
-      "saveDiscardedDescription": "When you cancel a dictation with Escape, keep its audio in history so you can recover it. Requires data and audio retention to be on."
+      "saveDiscardedDescription": "When you cancel a dictation with Escape, keep its audio in history so you can recover it. Requires data and audio retention to be on.",
+      "retentionDays": "{{count}} days"
     },
     "prompts": {
       "description": "View, customize, and test the unified system prompt that powers text cleanup and instruction detection",
@@ -1750,7 +1751,8 @@
     "dictionary": "Dictionary",
     "settings": "Settings",
     "collapse": "Collapse sidebar",
-    "expand": "Expand sidebar"
+    "expand": "Expand sidebar",
+    "history": "History"
   },
   "dictionary": {
     "noMatches": "No matches — press Enter to add \"{{word}}\"",
@@ -1761,7 +1763,17 @@
         "signoffTrigger": "Sign off",
         "signoffText": "Best, Alex · alex@example.com"
       }
-    }
+    },
+    "title": "Dictionary",
+    "description": "Words the transcriber should spell your way. They are passed as prompt hints, never learned.",
+    "search": "Search words",
+    "noWords": "No words yet",
+    "wordsAppearHere": "Words you add appear here and go to the transcriber.",
+    "import": "Import",
+    "importFailed": "Could not import words",
+    "removeFailed": "Could not remove word",
+    "saveFailed": "Could not save words",
+    "removeWord": "Remove word"
   },
   "apiKeyInput": {
     "placeholder": "Paste your API key"
@@ -1931,6 +1943,22 @@
       "bootstrapUnreadable": "FreeWhispr can't read the bootstrap file. Ask IT to make it readable by your account.",
       "bootstrapMismatch": "The bootstrap file doesn't match your account, this workspace or its configured credentials.",
       "testLinkOtherWorkspace": "This test link is for a different workspace. Switch to that workspace and open the link again."
+    }
+  },
+  "notes": {
+    "list": {
+      "timeNow": "Just now",
+      "minutesAgo": "{{count}} min ago",
+      "hoursAgo": "{{count}} h ago",
+      "daysAgo": "{{count}} d ago"
+    },
+    "actions": {
+      "errors": {
+        "noEndpoint": "No endpoint configured"
+      }
+    },
+    "upload": {
+      "transcriptionFailed": "Transcription failed"
     }
   }
 }

@@ -464,10 +464,22 @@ export function getStreamingTranscriptionProviders(): TranscriptionProviderData[
 // only screen that offers upload-only models, and Note Recording the only one
 // that offers its realtime-only models.
 export function getDictationTranscriptionProviders(): TranscriptionProviderData[] {
-  return modelRegistry.getTranscriptionProviders().map((p) => ({
-    ...p,
-    models: transcriptionModelsForContext(p.id, p.models, "dictation"),
-  }));
+  return (
+    modelRegistry
+      .getTranscriptionProviders()
+      // Deepgram exists only as a realtime provider, and FreeWhispr ships batch
+      // transcription only, so there is no working route for it.
+      .filter((p) => p.id !== "deepgram")
+      .map((p) => ({
+        ...p,
+        models: transcriptionModelsForContext(p.id, p.models, "dictation").filter(
+          (model) =>
+            // AssemblyAI's streaming models need the removed realtime transport;
+            // only its batch Dictation model can run here.
+            p.id !== "assemblyai" || model.id === "dictation"
+        ),
+      }))
+  );
 }
 
 // Audio Upload's list: every batch model, upload-only ones included. Upload is

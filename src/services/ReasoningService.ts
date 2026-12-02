@@ -359,11 +359,11 @@ class ReasoningService extends BaseReasoningService {
     if (!apiKey) {
       try {
         const keyGetters = {
-          openai: () => window.electronAPI.getOpenAIKey(),
-          anthropic: () => window.electronAPI.getAnthropicKey(),
-          gemini: () => window.electronAPI.getGeminiKey(),
-          groq: () => window.electronAPI.getGroqKey(),
-          openrouter: () => window.electronAPI.getOpenrouterKey(),
+          openai: () => window.electronAPI?.getOpenAIKey?.(),
+          anthropic: () => window.electronAPI?.getAnthropicKey?.(),
+          gemini: () => window.electronAPI?.getGeminiKey?.(),
+          groq: () => window.electronAPI?.getGroqKey?.(),
+          openrouter: () => window.electronAPI?.getOpenrouterKey?.(),
           tinfoil: () => window.electronAPI.getTinfoilKey?.(),
           corti: () => window.electronAPI.getCortiKey?.(),
         };

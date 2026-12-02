@@ -359,7 +359,7 @@ export function useModelDownload({
             handleNativeProgress(data)
           )
         : modelType === "parakeet"
-          ? window.electronAPI?.onParakeetDownloadProgress((_event, data) =>
+          ? window.electronAPI?.onParakeetDownloadProgress?.((_event, data) =>
               handleNativeProgress(data)
             )
           : window.electronAPI?.onModelDownloadProgress(handleLLMProgress);
@@ -424,7 +424,7 @@ export function useModelDownload({
           modelType === "whisper"
             ? await window.electronAPI?.downloadWhisperModel(modelId)
             : modelType === "parakeet"
-              ? await window.electronAPI?.downloadParakeetModel(modelId)
+              ? await window.electronAPI?.downloadParakeetModel?.(modelId)
               : await window.electronAPI?.modelDownload?.(modelId);
 
         if (result?.success) {
@@ -511,7 +511,7 @@ export function useModelDownload({
             });
           }
         } else if (modelType === "parakeet") {
-          const result = await window.electronAPI?.deleteParakeetModel(modelId);
+          const result = await window.electronAPI?.deleteParakeetModel?.(modelId);
           if (result?.success) {
             toast({
               title: t("hooks.modelDownload.modelDeleted.title"),
@@ -557,7 +557,7 @@ export function useModelDownload({
           modelType === "whisper"
             ? await window.electronAPI?.cancelWhisperDownload()
             : modelType === "parakeet"
-              ? await window.electronAPI?.cancelParakeetDownload()
+              ? await window.electronAPI?.cancelParakeetDownload?.()
               : await window.electronAPI?.modelCancelDownload?.(targetModel);
         if (result?.success) {
           forgetPendingLocalModelById(targetModel);

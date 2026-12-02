@@ -790,7 +790,7 @@ export default function TranscriptionModelPicker({
   const loadParakeetModels = useCallback(() => {
     const load = async () => {
       try {
-        const result = await window.electronAPI?.listParakeetModels();
+        const result = await window.electronAPI?.listParakeetModels?.();
         if (result?.success) {
           setParakeetModels(result.models);
         }
@@ -1592,7 +1592,7 @@ export default function TranscriptionModelPicker({
         description: t("transcription.deleteModel.description"),
         onConfirm: async () => {
           await deleteParakeetModel(modelId, async () => {
-            const result = await window.electronAPI?.listParakeetModels();
+            const result = await window.electronAPI?.listParakeetModels?.();
             if (result?.success) {
               setParakeetModels(result.models);
             }

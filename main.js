@@ -1402,6 +1402,8 @@ async function startApp() {
       windowManager.reconcileNativeKeyListeners();
     });
   }
+
+
 }
 
 ipcMain.on("mac-accessibility-features-ready", (_event, expectedAccountScope) => {
