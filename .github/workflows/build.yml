@@ -12,6 +12,9 @@ permissions:
 env:
   # FreeWhispr ships unsigned: never let electron-builder discover a signing identity.
   CSC_IDENTITY_AUTO_DISCOVERY: "false"
+  # The download scripts call api.github.com for release assets. Without the token
+  # the runners share an unauthenticated rate limit and a job fails with HTTP 403.
+  GITHUB_TOKEN: ${{ github.token }}
 
 jobs:
   windows:
