@@ -155,7 +155,11 @@
         "microphoneDescription": "Listens only while you record.",
         "accessibilityDescription": "Pastes text into any app.",
         "enable": "Enable",
-        "enabled": "Enabled"
+        "enabled": "Enabled",
+        "nextTitle": "What happens next",
+        "nextLanguage": "Pick your spoken language",
+        "nextHotkey": "Choose your dictation hotkey",
+        "nextModel": "Download a local speech model"
       },
       "languages": {
         "title": "Which languages do you speak?",
@@ -430,7 +434,19 @@
         "recover": "Recover",
         "recovered": "Recovered"
       },
-      "retryTranslationMode": "Translation Mode"
+      "retryTranslationMode": "Translation Mode",
+      "firstRunTitle": "Your first dictation",
+      "firstRunDescription": "Nothing recorded yet. FreeWhispr waits for your key, then pastes what you say at the cursor.",
+      "stepPressTitle": "Press",
+      "stepPressBody": "Focus the app you want to type into.",
+      "stepSpeakTitle": "Speak",
+      "stepSpeakBody": "Talk normally. The microphone opens by itself.",
+      "stepDoneTapTitle": "Press again",
+      "stepDoneTapBody": "The transcript is pasted at your cursor.",
+      "stepDoneHoldTitle": "Release",
+      "stepDoneHoldBody": "Let go to stop. The transcript is pasted at your cursor.",
+      "localOnly": "Audio and history stay on this device.",
+      "manageHotkey": "Change hotkey"
     },
     "loading": "Loading...",
     "requiredModelsByOrg": {
@@ -1032,7 +1048,8 @@
   "settingsModal": {
     "groups": {
       "aiModels": "AI Models",
-      "system": "System"
+      "system": "System",
+      "general": "General"
     },
     "sections": {
       "workspaceGeneral": {
@@ -1756,7 +1773,9 @@
     "settings": "Settings",
     "collapse": "Collapse sidebar",
     "expand": "Expand sidebar",
-    "history": "History"
+    "history": "History",
+    "dictation": "Dictation",
+    "hotkeyTooltip": "Dictation hotkey: {{hotkey}} — open Hotkeys settings"
   },
   "dictionary": {
     "noMatches": "No matches — press Enter to add \"{{word}}\"",

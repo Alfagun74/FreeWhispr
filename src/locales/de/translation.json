@@ -155,7 +155,11 @@
         "microphoneDescription": "Hört nur während der Aufnahme zu.",
         "accessibilityDescription": "Fügt Text in jede App ein.",
         "enable": "Aktivieren",
-        "enabled": "Aktiviert"
+        "enabled": "Aktiviert",
+        "nextTitle": "So geht es weiter",
+        "nextLanguage": "Sprache auswählen",
+        "nextHotkey": "Diktat-Hotkey festlegen",
+        "nextModel": "Lokales Spracherkennungsmodell laden"
       },
       "languages": {
         "title": "Welche Sprachen sprechen Sie?",
@@ -430,7 +434,19 @@
         "recover": "Wiederherstellen",
         "recovered": "Wiederhergestellt"
       },
-      "retryTranslationMode": "Übersetzungsmodus"
+      "retryTranslationMode": "Übersetzungsmodus",
+      "firstRunTitle": "Dein erstes Diktat",
+      "firstRunDescription": "Noch nichts aufgenommen. FreeWhispr wartet auf deine Taste und fügt dann ein, was du sagst.",
+      "stepPressTitle": "Drücken",
+      "stepPressBody": "Fokussiere die App, in die du schreiben willst.",
+      "stepSpeakTitle": "Sprechen",
+      "stepSpeakBody": "Sprich normal. Das Mikrofon öffnet sich von selbst.",
+      "stepDoneTapTitle": "Nochmal drücken",
+      "stepDoneTapBody": "Der Text wird an der Cursorposition eingefügt.",
+      "stepDoneHoldTitle": "Loslassen",
+      "stepDoneHoldBody": "Loslassen stoppt. Der Text wird an der Cursorposition eingefügt.",
+      "localOnly": "Audio und Verlauf bleiben auf diesem Gerät.",
+      "manageHotkey": "Hotkey ändern"
     },
     "loading": "Laden...",
     "requiredModelsByOrg": {
@@ -1032,7 +1048,8 @@
   "settingsModal": {
     "groups": {
       "aiModels": "KI-Modelle",
-      "system": "System"
+      "system": "System",
+      "general": "Allgemein"
     },
     "sections": {
       "workspaceGeneral": {
@@ -1756,7 +1773,9 @@
     "settings": "Einstellungen",
     "collapse": "Seitenleiste einklappen",
     "expand": "Seitenleiste ausklappen",
-    "history": "Verlauf"
+    "history": "Verlauf",
+    "dictation": "Diktat",
+    "hotkeyTooltip": "Diktat-Hotkey: {{hotkey}} — Hotkey-Einstellungen öffnen"
   },
   "dictionary": {
     "noMatches": "Keine Treffer — Enter drücken, um \"{{word}}\" hinzuzufügen",

@@ -466,6 +466,8 @@ export default function ControlPanel({ initialSettingsSection }: ControlPanelPro
             activeView={activeView}
             onViewChange={setActiveView}
             onOpenSettings={() => openSettings()}
+            dictationHotkey={hotkey}
+            onOpenHotkeySettings={() => openSettings("hotkeys")}
             updateAction={updateAction}
           />
         </div>

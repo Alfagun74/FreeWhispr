@@ -1,5 +1,6 @@
 import React from "react";
-import { Settings } from "./icons";
+import { Keyboard, Settings } from "./icons";
+import { formatHotkeyLabel, parseHotkeyList } from "../utils/hotkeys";
 import { useTranslation } from "react-i18next";
 import { cn } from "./lib/utils";
 import { useControlPanelNavItems, type ControlPanelView } from "./controlPanelNav";
@@ -14,6 +15,9 @@ interface ControlPanelSidebarProps {
   onViewChange: (view: ControlPanelView) => void;
   onOpenSettings: () => void;
   updateAction?: React.ReactNode;
+  /** Current dictation hotkey, shown as a key cap for discoverability. */
+  dictationHotkey?: string;
+  onOpenHotkeySettings?: () => void;
 }
 
 /** Sidebar: history, dictionary, settings. Nothing else belongs here. */
@@ -22,9 +26,12 @@ export default function ControlPanelSidebar({
   onViewChange,
   onOpenSettings,
   updateAction,
+  dictationHotkey,
+  onOpenHotkeySettings,
 }: ControlPanelSidebarProps) {
   const { t } = useTranslation();
   const navItems = useControlPanelNavItems();
+  const primaryHotkey = parseHotkeyList(dictationHotkey ?? "")[0];
 
   return (
     <div className="w-48 h-full shrink-0 flex flex-col bg-surface-window">
@@ -77,6 +84,30 @@ export default function ControlPanelSidebar({
       <div className="flex-1" />
 
       <div className="px-2 pb-2 space-y-0.5">
+        {primaryHotkey && onOpenHotkeySettings && (
+          <button
+            onClick={onOpenHotkeySettings}
+            title={t("sidebar.hotkeyTooltip", {
+              hotkey: formatHotkeyLabel(primaryHotkey),
+            })}
+            aria-label={t("sidebar.hotkeyTooltip", {
+              hotkey: formatHotkeyLabel(primaryHotkey),
+            })}
+            className={rowButtonClass}
+          >
+            <Keyboard
+              size={16}
+              className="shrink-0 text-foreground/70 group-hover:text-foreground/90 dark:text-foreground/65 dark:group-hover:text-foreground/85 transition-colors duration-150"
+            />
+            <kbd className="max-w-24 truncate rounded border border-border/70 bg-background px-1.5 py-px font-sans text-[11px] font-medium text-foreground/85 shadow-sm dark:border-white/10 dark:bg-surface-2">
+              {formatHotkeyLabel(primaryHotkey)}
+            </kbd>
+            <span className="ms-auto truncate text-[10px] uppercase tracking-[0.08em] text-muted-foreground/70">
+              {t("sidebar.dictation")}
+            </span>
+          </button>
+        )}
+
         {updateAction && (
           <div className="px-1 pb-1" style={{ WebkitAppRegion: "no-drag" } as React.CSSProperties}>
             {updateAction}

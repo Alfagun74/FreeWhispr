@@ -171,6 +171,26 @@ export default function CompactPermissionsStep({
           )}
         </div>
 
+        <div className="mt-5 rounded-[1.1rem] border border-[var(--onboarding-control-border)] bg-[var(--onboarding-surface-secondary)] p-3.5 text-start">
+          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--onboarding-text-secondary)]">
+            {t("onboarding.rehaul.permissions.nextTitle")}
+          </p>
+          <ol className="mt-2.5 space-y-2">
+            {[
+              "onboarding.rehaul.permissions.nextLanguage",
+              "onboarding.rehaul.permissions.nextHotkey",
+              "onboarding.rehaul.permissions.nextModel",
+            ].map((key, index) => (
+              <li key={key} className="flex items-center gap-2.5 text-xs leading-4 text-[var(--onboarding-text-primary)]">
+                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--onboarding-accent)_14%,transparent)] text-[10px] font-semibold text-[var(--onboarding-accent)]">
+                  {index + 1}
+                </span>
+                {t(key)}
+              </li>
+            ))}
+          </ol>
+        </div>
+
         {!permissions.micPermissionGranted && permissions.micPermissionError && (
           <div className="mt-3 text-start">
             <MicPermissionWarning

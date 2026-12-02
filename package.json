@@ -1,6 +1,6 @@
 {
   "name": "freewhispr",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "FreeWhispr — private, local-first dictation with whisper.cpp or your own API key.",
   "main": "main.js",
   "private": true,

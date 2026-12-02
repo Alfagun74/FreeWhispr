@@ -175,7 +175,7 @@ export default function TranscriptionItem({
             // Actions surface on hover, keyboard focus, or while the menu is open; failed and
             // discarded rows keep them visible because recovery is the point of the row.
             isTranscribed &&
-              "opacity-0 group-hover/row:opacity-100 has-[:focus-visible]:opacity-100 has-[[data-state=open]]:opacity-100"
+              "opacity-70 transition-opacity group-hover/row:opacity-100 has-[:focus-visible]:opacity-100 has-[[data-state=open]]:opacity-100"
           )}
         >
           {(isTranscribed || hasKeptText) && (

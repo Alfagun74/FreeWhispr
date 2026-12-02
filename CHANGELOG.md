@@ -7,6 +7,27 @@ All notable changes to FreeWhispr are documented here. The format follows
 FreeWhispr starts its own history at 1.0.0. Upstream OpenWhispr history is not
 carried forward; the fork point is documented in [NOTICE](NOTICE).
 
+## [1.0.3] - 2026-12-02
+
+First-run and navigation polish.
+
+### Added
+
+- The empty History view now teaches the three dictation steps: press, speak, and
+  finish. The last step follows the active Tap/Hold mode, a privacy line
+  reassures that audio stays local, and "Change hotkey" opens the hotkey settings.
+- The sidebar shows the current dictation hotkey as a key cap. Click it to open
+  the Hotkeys settings, so the shortcut is discoverable without digging.
+- The onboarding permissions screen lists what happens next: language, hotkey,
+  local model.
+
+### Fixed
+
+- The settings dialog header showed the raw key "settingsModal.groups.general".
+  It now reads "General" / "Allgemein".
+- History actions (copy, show discarded, clear all) were hidden until hover. They
+  are visible now, with copy available on every transcribed row.
+
 ## [1.0.2] - 2026-12-02
 
 Reliability fixes for hold-to-talk and the update banner, and macOS support is
