@@ -71,7 +71,10 @@
     "electron",
     "desktop-app"
   ],
-  "author": "FreeWhispr contributors",
+  "author": {
+    "name": "FreeWhispr contributors",
+    "email": "maintainers@users.noreply.github.com"
+  },
   "license": "MIT",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -152,5 +155,10 @@
     "tinfoil": {
       "ehbp": "0.2.5"
     }
+  },
+  "homepage": "https://github.com/Alfagun74/FreeWhispr",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Alfagun74/FreeWhispr.git"
   }
 }
