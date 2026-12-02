@@ -7,6 +7,22 @@ All notable changes to FreeWhispr are documented here. The format follows
 FreeWhispr starts its own history at 1.0.0. Upstream OpenWhispr history is not
 carried forward; the fork point is documented in [NOTICE](NOTICE).
 
+## [1.0.2] - 2026-12-02
+
+Reliability fixes for hold-to-talk and the update banner.
+
+### Fixed
+
+- Hold-to-talk: the Windows key listener is respawned when Windows, antivirus or
+  a crash ends it mid-session, instead of the hotkey silently going dead until the
+  app restarts.
+- Hold-to-talk: a push that loses its key release is stopped after 90 seconds
+  instead of 5 minutes, and a press ignored because the previous dictation is
+  still processing is written to the log.
+- Updates: the update banner and the Settings update button open the GitHub
+  release page. The unsigned in-app downloader failed with "Couldn't download
+  update"; manual installation from the release page is the supported path.
+
 ## [1.0.1] - 2026-12-02
 
 Fixes for the first release.

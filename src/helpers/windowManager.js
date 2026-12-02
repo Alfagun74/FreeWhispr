@@ -775,7 +775,7 @@ class WindowManager {
     }
 
     const MIN_HOLD_DURATION_MS = 150;
-    const MAX_PUSH_DURATION_MS = 300000; // 5 minutes max recording
+    const MAX_PUSH_DURATION_MS = 90_000; // 5 minutes max recording
     const downTime = Date.now();
 
     const targetPidPromise = this.textEditMonitor?.captureTargetPid?.();
@@ -913,7 +913,14 @@ class WindowManager {
 
   startWindowsPushToTalk(key) {
     if (!this._isOnboardingInputAllowed("dictation")) return;
-    if (this.winPushState?.active || this.isDictationProcessing()) {
+    if (this.winPushState?.active) {
+      return;
+    }
+    if (this.isDictationProcessing()) {
+      // The previous dictation is still finishing. Ignoring the press is
+      // deliberate, but it must be visible in the log: a user holding the
+      // key again right away would otherwise see nothing happen.
+      debugLogger.debug("Push-to-talk ignored: previous dictation is still processing", undefined, "ptt");
       return;
     }
 

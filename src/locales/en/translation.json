@@ -363,7 +363,9 @@
       "couldNotDownloadDescription": "Check your internet connection and try again.",
       "installing": "Installing...",
       "installButton": "Install Update",
-      "availableButton": "Update Available"
+      "availableButton": "Update Available",
+      "manualTitle": "Update available",
+      "manualDescription": "Unsigned builds update by hand. The release page is open in your browser."
     },
     "accessibilityMissing": {
       "title": "Accessibility permissions needed",
@@ -1440,7 +1442,9 @@
         "policyUnavailable": "Update settings couldn’t be loaded. Check for updates to try again.",
         "policyChanged": "Update policy changed. Check for updates again.",
         "managedBadge": "Managed",
-        "stagedBeforePolicy": "An update was staged before this policy applied and may install when the app quits. Contact IT before quitting or restarting."
+        "stagedBeforePolicy": "An update was staged before this policy applied and may install when the app quits. Contact IT before quitting or restarting.",
+        "manualTitle": "Update available",
+        "manualDescription": "Unsigned builds update by hand. Pick the new installer from the release page."
       },
       "translationHotkey": {
         "title": "Translation Hotkey",

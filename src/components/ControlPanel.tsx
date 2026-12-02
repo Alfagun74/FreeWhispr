@@ -72,7 +72,6 @@ export default function ControlPanel({ initialSettingsSection }: ControlPanelPro
     downloadProgress,
     isDownloading,
     isInstalling,
-    downloadUpdate,
     installUpdate,
   } = useUpdater();
   const navItems = useControlPanelNavItems();
@@ -327,14 +326,19 @@ export default function ControlPanel({ initialSettingsSection }: ControlPanelPro
         },
       });
     } else if (updateStatus.updateAvailable && !isDownloading) {
+      // Unsigned builds install updates by hand. The in-app updater cannot
+      // replace an unsigned Windows build reliably, so the banner opens the
+      // release page instead of downloading and failing.
       try {
-        await downloadUpdate();
-      } catch (error) {
-        const policyMessage = updatePolicyMessageKey(error);
-        if (policyMessage) {
-          toast({ title: t(policyMessage) });
-          return;
-        }
+        await window.electronAPI?.openExternal?.(
+          "https://github.com/Alfagun74/FreeWhispr/releases/latest"
+        );
+        toast({
+          title: t("controlPanel.update.manualTitle"),
+          description: t("controlPanel.update.manualDescription"),
+          duration: 6000,
+        });
+      } catch {
         toast({
           title: t("controlPanel.update.couldNotDownloadTitle"),
           description: t("controlPanel.update.couldNotDownloadDescription"),

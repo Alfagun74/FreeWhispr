@@ -363,7 +363,9 @@
       "couldNotDownloadDescription": "Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
       "installing": "Wird installiert...",
       "installButton": "Update installieren",
-      "availableButton": "Update verfügbar"
+      "availableButton": "Update verfügbar",
+      "manualTitle": "Update verfügbar",
+      "manualDescription": "Unsignierte Builds werden manuell aktualisiert. Die Release-Seite ist im Browser geöffnet."
     },
     "accessibilityMissing": {
       "title": "Bedienungshilfen-Berechtigungen benötigt",
@@ -1440,7 +1442,9 @@
         "policyUnavailable": "Die Update-Einstellungen konnten nicht geladen werden. Suchen Sie nach Updates, um es erneut zu versuchen.",
         "policyChanged": "Die Update-Richtlinie hat sich geändert. Suchen Sie erneut nach Updates.",
         "managedBadge": "Verwaltet",
-        "stagedBeforePolicy": "Ein Update wurde vor Anwendung dieser Richtlinie bereitgestellt und kann beim Beenden der App installiert werden. Wenden Sie sich an die IT, bevor Sie die App beenden oder neu starten."
+        "stagedBeforePolicy": "Ein Update wurde vor Anwendung dieser Richtlinie bereitgestellt und kann beim Beenden der App installiert werden. Wenden Sie sich an die IT, bevor Sie die App beenden oder neu starten.",
+        "manualTitle": "Update verfügbar",
+        "manualDescription": "Unsignierte Builds werden manuell aktualisiert. Lade den neuen Installer von der Release-Seite."
       },
       "translationHotkey": {
         "title": "Übersetzungs-Hotkey",

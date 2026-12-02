@@ -526,7 +526,6 @@ export default function SettingsPage({ activeSection = "general" }: SettingsPage
     isDownloading: downloadingUpdate,
     isInstalling: installInitiated,
     checkForUpdates,
-    downloadUpdate,
     installUpdate: installUpdateAction,
     getAppVersion,
   } = useUpdater();
@@ -2165,13 +2164,17 @@ EOF`,
                           <Button
                             onClick={async () => {
                               try {
-                                await downloadUpdate();
-                              } catch (error) {
-                                const policyMessage = updatePolicyMessageKey(error);
-                                if (policyMessage) {
-                                  toast({ title: t(policyMessage) });
-                                  return;
-                                }
+                                await window.electronAPI?.openExternal?.(
+                                  "https://github.com/Alfagun74/FreeWhispr/releases/latest"
+                                );
+                                toast({
+                                  title: t("settingsPage.general.updates.manualTitle"),
+                                  description: t(
+                                    "settingsPage.general.updates.manualDescription"
+                                  ),
+                                  duration: 6000,
+                                });
+                              } catch {
                                 showAlertDialog({
                                   title: t(
                                     "settingsPage.general.updates.dialogs.downloadFailed.title"

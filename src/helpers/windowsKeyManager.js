@@ -29,6 +29,11 @@ class WindowsKeyManager extends EventEmitter {
     this.hasReportedUnavailable = false;
     this.startupFailed = false;
     this.listeners = new Map(); // key string -> child process
+    // Keys the app wants watched, and restart bookkeeping for a helper
+    // Windows or antivirus kills mid-session.
+    this.desiredKeys = new Set();
+    this.respawnTimers = new Map();
+    this.respawnAttempts = new Map();
   }
 
   /**
@@ -38,6 +43,12 @@ class WindowsKeyManager extends EventEmitter {
   setKeys(keys) {
     if (!this.isSupported || this.startupFailed) return;
     const desired = new Set(keys.filter(Boolean));
+    this.desiredKeys = desired;
+    for (const [key, timer] of this.respawnTimers) {
+      if (desired.has(key)) continue;
+      clearTimeout(timer);
+      this.respawnTimers.delete(key);
+    }
 
     for (const key of [...this.listeners.keys()]) {
       if (!desired.has(key)) this._stopKey(key);
@@ -96,6 +107,7 @@ class WindowsKeyManager extends EventEmitter {
     const handleLine = (line) => {
       if (line === "READY" && !ready) {
         ready = true;
+        this.respawnAttempts.delete(key);
         clearTimeout(startupTimer);
         startupTimer = setTimeout(() => {
           started = true;
@@ -150,9 +162,36 @@ class WindowsKeyManager extends EventEmitter {
       const error = new Error(
         `Windows key listener exited${ready ? "" : " before READY"} with code ${code ?? "null"} signal ${signal ?? "null"}`
       );
+      // The helper is supposed to live for the session. Windows, antivirus or
+      // a crash can end it; respawn it while the key is still wanted.
+      this._scheduleRespawn(key);
       if (code === INVALID_KEY_EXIT_CODE) this.reportError(error);
       else this._reportListenerFailure(error, started);
     });
+  }
+
+  _scheduleRespawn(key) {
+    if (!this.desiredKeys.has(key) || this.startupFailed || this.respawnTimers.has(key)) {
+      return;
+    }
+    const attempt = (this.respawnAttempts.get(key) ?? 0) + 1;
+    this.respawnAttempts.set(key, attempt);
+    const delay = Math.min(1000 * 2 ** (attempt - 1), 30_000);
+    debugLogger.debug("[WindowsKeyManager] Scheduling key listener restart", {
+      key,
+      attempt,
+      delayMs: delay,
+    });
+    const timer = setTimeout(() => {
+      this.respawnTimers.delete(key);
+      if (!this.desiredKeys.has(key) || this.startupFailed) return;
+      if (this.listeners.has(key)) return;
+      const listenerPath = this.resolveListenerBinary();
+      if (!listenerPath) return;
+      this._startKey(key, listenerPath);
+    }, delay);
+    timer.unref?.();
+    this.respawnTimers.set(key, timer);
   }
 
   _stopKey(key) {
@@ -191,6 +230,8 @@ class WindowsKeyManager extends EventEmitter {
    * Stop all key listeners.
    */
   stop() {
+    for (const timer of this.respawnTimers.values()) clearTimeout(timer);
+    this.respawnTimers.clear();
     for (const key of [...this.listeners.keys()]) this._stopKey(key);
   }
 
