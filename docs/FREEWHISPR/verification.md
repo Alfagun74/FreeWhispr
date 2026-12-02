@@ -144,6 +144,24 @@ SHA-256 7A0AE3992EAB7F28AC9458A15CAE95244EE36108D74729121940262FE646E0C3
 Authenticode: NotSigned
 ```
 
+Linux artifacts built locally in WSL (Debian, Node 24):
+
+```
+dist/FreeWhispr-1.0.0-linux-x86_64.AppImage   (190.8 MB)
+SHA-256 825B8E122472C89B24436D764379631C0799EC68A3211494689F712E10A7F5BD
+dist/FreeWhispr-1.0.0-linux-amd64.deb         (153.9 MB)
+SHA-256 F7F60A7687968EA8365A16DBC04EF31BF951B3E692B4C1CBB8F19983A6C1E5A3
+```
+
+All three platforms are also built by the `Build` workflow on GitHub Actions
+(`workflow_dispatch`, unsigned, `--publish never`):
+
+```
+Windows NSIS      -> freewhispr-windows artifact
+Linux AppImage+deb -> freewhispr-linux artifact
+macOS arm64 dmg    -> freewhispr-macos artifact
+```
+
 The GUI checks (wizard, three views, Notepad dictation, SmartScreen prompt) could
 not run on this machine: it is a non-interactive Windows session, and the packaged
 app starts Electron and exits immediately without an interactive desktop. Run them
