@@ -77,7 +77,10 @@ export async function getTinfoilLanguageModel(
   model: string
 ): Promise<LanguageModel> {
   const provider = await getTinfoilAISDKProvider(apiKey);
-  return provider(resolveRetiredCloudModel("tinfoil", model));
+  // The tinfoil package types its model against the AI SDK provider version it
+  // bundles, which can be newer than the one `ai` expects here. The value is a
+  // LanguageModel at runtime; the cast keeps the two type identities apart.
+  return provider(resolveRetiredCloudModel("tinfoil", model)) as unknown as LanguageModel;
 }
 
 export function clearTinfoilClientCache(): void {
