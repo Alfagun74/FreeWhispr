@@ -3904,7 +3904,8 @@ class DatabaseManager {
   // Add and/or remove specific words, leaving every other row untouched.
   // Prefer this over setDictionary, which deletes whatever the caller omitted
   // and so lets a stale snapshot destroy the rest (#1295).
-  // `source` tags additions ('manual' for user-typed, 'learned' for auto-learn).
+  // `source` tags additions. FreeWhispr only writes 'manual'; the legacy
+  // 'learned' value is still understood so older databases keep working.
   applyDictionaryChanges({ add = [], remove = [] } = {}, source = "manual") {
     try {
       if (!this.db) {

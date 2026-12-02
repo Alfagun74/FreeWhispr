@@ -2241,6 +2241,12 @@
     }
   },
   "dictionary": {
+      "import": "Import",
+      "search": "Search words",
+      "saveFailed": "Could not save the word",
+      "removeFailed": "Could not remove the word",
+      "importFailed": "Could not import the list",
+      "noMatches": "No matching words",
     "clearTitle": "مسح القاموس؟",
     "clearDescription": "سيؤدي هذا إلى إزالة جميع الكلمات من قاموسك المخصص. لا يمكن التراجع عن هذا الإجراء.",
     "addWord": "إضافة كلمة",
@@ -5610,8 +5616,6 @@
       "placeholder": "إضافة كلمة أو عبارة...",
       "add": "إضافة",
       "pressEnterToAdd": "اضغط على Enter للإضافة",
-      "autoLearnTitle": "التعلم التلقائي من التصحيحات",
-      "autoLearnDescription": "عند تصحيح نص مفرَّغ في التطبيق المستهدف، تتم إضافة الكلمة المصححة تلقائيًا إلى قاموسك المخصص.",
       "yourWords": "كلماتك",
       "clearDictionaryTitle": "مسح القاموس؟",
       "clearDictionaryDescription": "سيؤدي هذا إلى إزالة جميع الكلمات من قاموسك المخصص. لا يمكن التراجع عن هذا الإجراء.",
