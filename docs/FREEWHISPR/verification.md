@@ -37,12 +37,10 @@ grep -RInE "cloud-|auth-|gcal-|mcal-|acal-|meeting-|skills-|connector-|db-get-no
 Surface facts that the static checks fix in place:
 
 - `preload.js` is 557 lines and exposes the dictation surface only (272 top-level
-  bridge keys, 294 live channel-bearing members, 292 distinct channels). The
+  bridge keys; the channel inventory is the ipc.md list). The
   removed auth/sync/cloud/billing/meetings/notes/chat/agent/skills/connector/
   upload/translate/tone/snippet/analytics/leaderboard/referral families are absent.
-- Every listed channel is documented in `docs/FREEWHISPR/ipc.md`; two dead bridges
-  (`get-transcription-by-id`, `export-transcript`) have no handler and must not be
-  used.
+- Every listed channel is documented in `docs/FREEWHISPR/ipc.md`.
 - `src/components/controlPanelNav.ts` exposes History + Dictionary; Settings opens
   as a modal. There is no fourth view.
 - `src/lib/settingsNav.ts` returns six sections: `general`, `hotkeys`,
@@ -126,7 +124,7 @@ These cannot be proven by grepping files. Run them on a clean Windows profile fi
 | Criterion | Verifiable how | Status |
 | --- | --- | --- |
 | No first-party cloud in sources | check-no-cloud | Pass |
-| No removed IPC surface | preload/ipc.md | Pass (2 dead bridges noted) |
+| No removed IPC surface | preload/ipc.md | Pass |
 | No auto-learn | grep + dictionary code | Pass |
 | Three views | code + GUI | Code pass; GUI pending |
 | Six settings sections | settingsNav + GUI | Code pass; GUI pending |
@@ -142,7 +140,7 @@ Windows artifact built on this machine:
 
 ```
 dist/FreeWhispr Setup 1.0.0.exe   (NSIS, unsigned, 140.1 MB)
-SHA-256 1D9435DF112C0680488D644DBB5AC322A9E74AD9622E2583968248A1EFC505DF
+SHA-256 7A0AE3992EAB7F28AC9458A15CAE95244EE36108D74729121940262FE646E0C3
 Authenticode: NotSigned
 ```
 

@@ -132,8 +132,6 @@ contextBridge.exposeInMainWorld("electronAPI", {
   retryTranscription: (id, settings) => ipcRenderer.invoke("retry-transcription", id, settings),
   updateTranscriptionText: (id, text, rawText) =>
     ipcRenderer.invoke("update-transcription-text", id, text, rawText),
-  getTranscriptionById: (id) => ipcRenderer.invoke("get-transcription-by-id", id),
-
   // Dictionary functions
   getDictionary: () => ipcRenderer.invoke("db-get-dictionary"),
   setDictionary: (words, listsAccountId) =>
@@ -146,8 +144,6 @@ contextBridge.exposeInMainWorld("electronAPI", {
     ipcRenderer.on("dictionary-updated", listener);
     return () => ipcRenderer.removeListener("dictionary-updated", listener);
   },
-  exportTranscript: (noteId, format, options) =>
-    ipcRenderer.invoke("export-transcript", noteId, format, options),
   exportDictionary: (words) => ipcRenderer.invoke("export-dictionary", words),
   getFileSize: (filePath) => ipcRenderer.invoke("get-file-size", filePath),
   deleteTempFile: (filePath) => ipcRenderer.invoke("delete-temp-file", filePath),

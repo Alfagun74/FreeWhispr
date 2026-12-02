@@ -77,10 +77,7 @@ npm run model-registry:verify
    (deviation e).
 5. **Unsigned builds.** SmartScreen/Gatekeeper warnings are expected; there is no
    code signing or notarization (D9).
-6. **Two dead preload bridges.** `get-transcription-by-id` and
-   `export-transcript` exist in `preload.js` without a main-process handler; they
-   are excluded from `docs/FREEWHISPR/ipc.md`.
-7. **Five unused BYOK key bases** are registered in `src/helpers/ipcHandlers.js`
+6. **Five unused BYOK key bases** are registered in `src/helpers/ipcHandlers.js`
    but not exposed by `preload.js`; no runtime effect.
 
 ## Baseline rules

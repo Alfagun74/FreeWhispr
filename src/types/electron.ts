@@ -1971,7 +1971,6 @@ declare global {
       ) => Promise<TranscriptionItem[]>;
       clearTranscriptions: () => Promise<{ cleared: number; success: boolean }>;
       deleteTranscription: (id: number) => Promise<{ success: boolean }>;
-      getTranscriptionById: (id: number) => Promise<TranscriptionItem | null>;
 
       // Audio retention operations
       saveTranscriptionAudio: (
@@ -2069,12 +2068,6 @@ declare global {
         transcript?: string | null,
         writeGuard?: NoteWriteGuard
       ) => Promise<{ success: boolean; note?: NoteItem }>;
-      exportTranscript: (
-        noteId: number,
-        format: "txt" | "srt" | "json" | "md",
-        /** recorderLabel names the original recorder when someone else exports the note. */
-        options?: { recorderLabel?: string }
-      ) => Promise<{ success: boolean; error?: string }>;
       exportDictionary: (words: string[]) => Promise<{ success: boolean; error?: string }>;
       // spaceIds: the spaces the assistant may read; an empty list reads nothing.
       semanticSearchNotes: (
