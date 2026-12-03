@@ -129,7 +129,7 @@
     "react-dom": "^19.1.0",
     "react-i18next": "^17.0.10",
     "tailwind-merge": "^3.3.1",
-    "tar": "^7.5.22",
+    "tar": "^8.0.2",
     "tinfoil": "^1.1.8",
     "unbzip2-stream": "^1.4.3",
     "unzipper": "^0.12.3",
